@@ -1,9 +1,9 @@
 :root {
-  --bg: #fff; --fg: #000; --muted: #828282; --theme: #b509ac;
+  --bg: #fff; --fg: #000; --muted: #828282; --theme: #0f766e;
   --rule: rgba(0, 0, 0, .1); --footer-bg: #1c1c1d; --footer-fg: #e8e8e8;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #1c1c1d; --fg: #e8e8e8; --muted: #9a9a9a; --theme: #2698ba; --rule: rgba(255, 255, 255, .12); --footer-bg: #000; }
+  :root { --bg: #1c1c1d; --fg: #e8e8e8; --muted: #9a9a9a; --theme: #2dd4bf; --rule: rgba(255, 255, 255, .12); --footer-bg: #000; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 72px; }
