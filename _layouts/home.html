@@ -1,0 +1,20 @@
+---
+layout: default
+home: true
+---
+<div id="about" class="page-header">
+  <h1 class="title"><b>{{ site.first_name }}</b> {{ site.last_name }}</h1>
+  {% if page.role %}<p class="desc">{{ page.role }}</p>{% endif %}
+</div>
+<div class="profile">
+  {% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="Photo of {{ site.title }}">{% endif %}
+  <p class="more-info">
+    {% if page.email %}<a href="mailto:{{ page.email }}">Email</a><br>{% endif %}
+    {% if page.scholar %}<a href="{{ page.scholar }}">Google Scholar</a><br>{% endif %}
+    {% if page.github %}<a href="{{ page.github }}">GitHub</a><br>{% endif %}
+    {% if page.x %}<a href="{{ page.x }}">X</a>{% endif %}
+  </p>
+</div>
+<div class="content">
+{{ content }}
+</div>

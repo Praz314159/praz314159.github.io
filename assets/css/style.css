@@ -57,3 +57,13 @@ footer { background: var(--footer-bg); color: var(--footer-fg); font-size: .75re
   .more-info { text-align: left; }
   .navbar nav a { margin: 0 1rem 0 0; }
 }
+
+/* Markdown content: each new line inside a list item starts a new line on the page */
+.content li { white-space: pre-line; }
+/* Links right after a bold title in a list item render as small tags (ePrint, Slides, Video...) */
+.content li > strong:first-child ~ a {
+  font-size: .72rem; font-weight: 500; border: 1px solid var(--theme);
+  border-radius: 3px; padding: 0 5px; margin-left: 2px; white-space: nowrap;
+}
+.content li > strong:first-child ~ a:hover { background: var(--theme); color: var(--bg); text-decoration: none; }
+.content li em { color: var(--muted); }
