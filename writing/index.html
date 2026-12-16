@@ -1,13 +1,14 @@
 ---
 layout: default
-title: Writing
+title: writing
 ---
-{% include nav.html %}
-<h2>Writing</h2>
+<div class="page-header">
+  <h1 class="title">writing</h1>
+</div>
 {% if site.posts.size > 0 %}
-<ul>
+<ul class="post-list">
   {% for post in site.posts %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="muted">({{ post.date | date: "%b %-d, %Y" }})</span></li>
+  <li><span class="muted">{{ post.date | date: "%b %-d, %Y" }}</span><br><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
   {% endfor %}
 </ul>
 {% else %}

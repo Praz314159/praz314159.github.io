@@ -3,12 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
-  {% unless page.home %}<p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endunless %}
-  {{ content }}
-  <footer>© {{ 'now' | date: '%Y' }} {{ site.title }}</footer>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{% unless page.home %}<b>Prashanth</b> Ramakrishna{% endunless %}</a>
+      <nav>
+        <a href="{{ '/#about' | relative_url }}"{% if page.home %} class="active"{% endif %}>about</a>
+        <a href="{{ '/#projects' | relative_url }}">projects</a>
+        <a href="{{ '/#papers' | relative_url }}">papers</a>
+        <a href="{{ '/#talks' | relative_url }}">talks</a>
+        <a href="{{ '/#work' | relative_url }}">work</a>
+        <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} class="active"{% endif %}>writing</a>
+        <a href="{{ '/parerga/' | relative_url }}"{% if page.url contains '/parerga/' %} class="active"{% endif %}>parerga</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {{ content }}
+  </main>
+  <footer>
+    <div class="container">© Copyright {{ 'now' | date: '%Y' }} {{ site.title }}.</div>
+  </footer>
 </body>
 </html>
