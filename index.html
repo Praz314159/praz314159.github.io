@@ -1,54 +1,48 @@
 ---
 layout: default
+home: true
 ---
-<section id="about" class="intro">
-  <!-- Optional photo: put a file at assets/img/me.jpg and uncomment.
+<header>
+  <!-- To add a photo: save it as assets/img/me.jpg and uncomment the next line.
   <img class="photo" src="{{ '/assets/img/me.jpg' | relative_url }}" alt="Photo of Prashanth Ramakrishna"> -->
   <h1>Prashanth Ramakrishna</h1>
-  <p class="affil">Role / Title<br>Institution or Organization</p>
-  <p class="social">
-    <a href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a>
-    <a href="https://github.com/Praz314159">GitHub</a>
-    <a href="mailto:you@example.com">Email</a>
+  <p class="muted">Role / Title<br>Institution</p>
+  <p class="links">
+    <a href="mailto:you@example.com">Email</a> ·
+    <a href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a> ·
+    <a href="https://github.com/Praz314159">GitHub</a> ·
     <a href="https://x.com/YOUR_HANDLE">X</a>
   </p>
-  <p>A short bio paragraph: what you work on, where, and with whom.</p>
-  <p><strong>Research interests:</strong> topic one, topic two, topic three.</p>
-</section>
+</header>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <ul class="entries">
-    <li><a href="#"><strong>Project name</strong></a> — One-line description.</li>
-  </ul>
-</section>
+{% include nav.html %}
 
-<section id="papers">
-  <h2>Papers</h2>
-  <p class="note">(* = first author(s).)</p>
-  <ul class="entries">
-    <li>
-      <a class="title" href="#">Paper Title</a>
-      <span class="extra"><a href="#">ePrint</a> <a href="#">arXiv</a> <a href="#">Slides</a></span><br>
-      <span class="authors">Prashanth Ramakrishna*, Coauthor</span><br>
-      <span class="venue">Venue Year</span>
-    </li>
-  </ul>
-</section>
+<h2 id="about">About</h2>
+<p>A short bio: what you work on, where, and with whom.</p>
 
-<section id="talks">
-  <h2>Talks</h2>
-  <ul class="entries">
-    <li>
-      Talk Title<br>
-      <span class="venue">Venue (Mon YYYY), <a href="#">Another Venue</a> (Mon YYYY)</span>
-    </li>
-  </ul>
-</section>
+<h2 id="projects">Projects</h2>
+<ul>
+  <li><a href="#"><b>Project name</b></a> — one-line description.</li>
+</ul>
 
-<section id="work">
-  <h2>Work History</h2>
-  <ul class="entries">
-    <li><strong>Organization</strong>, Role <span class="dates">YYYY–present</span></li>
-  </ul>
-</section>
+<h2 id="papers">Papers</h2>
+<ul>
+  <li>
+    <a href="#"><b>Paper Title</b></a> <small>[<a href="#">ePrint</a>] [<a href="#">Slides</a>]</small><br>
+    Prashanth Ramakrishna, Coauthor<br>
+    <i class="muted">Venue Year</i>
+  </li>
+</ul>
+
+<h2 id="talks">Talks</h2>
+<ul>
+  <li>
+    <b>Talk Title</b><br>
+    <span class="muted">Venue (Mon YYYY)</span>
+  </li>
+</ul>
+
+<h2 id="work">Work History</h2>
+<ul>
+  <li><b>Organization</b>, Role <span class="muted">(YYYY–present)</span></li>
+</ul>
