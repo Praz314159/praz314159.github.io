@@ -57,4 +57,14 @@ time working on interesting computational biology problems, modeling neuronal dy
 In a prior life, I helped found a new [middle school](https://www.millenniumschool.org) in the Bay, was a conflict journalist in the Holy Land, 
 Orwell on the Appalachian Trail, a farmer in Vermont, and a literary assistant to writers at the [New York Review of Books](https://www.nybooks.com/contributors/joshua-jelly-schapiro/) and the New Yorker. I grew up as an expat, in Cologne, Ghent, the London, Detroit, Toronto, Pretoria, and Shanghai, where I attended highschool. I speak English and Telegu, and have been steadily losing my Chinese and Spanish.
 
-Now I live in New York City, where I ruck a lot, climb, and train Jiu Jitsu at Masterskya's in Chinatown.  
+Now I live in New York City, where I ruck a lot, climb, and train Jiu Jitsu at Masterskya's in Chinatown, and ride my motorcycle around town.  
+
+### Acknowledgments 
+
+I almost all of my development to my teachers and friends.  
+
+### Contact 
+
+You can reach me at [praz][dot][last_name][at][gmail][dot][com]. I love talking to just about anyone about nearly anything almost everywhere. So reach out,
+even if it's just to say hi or take a walk. 
+
