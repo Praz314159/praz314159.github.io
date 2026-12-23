@@ -1,0 +1,118 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{libertinust1math}
+\usetikzlibrary{calc,arrows.meta,patterns.meta}
+
+% ---------------------------------------------------------------
+% Polynomial vs. exponential hardness under Moore's Law:
+% As key length x grows, a polynomial attack cost (x^2) rises slowly
+% enough to be overtaken by biennial hardware doubling, whereas an
+% exponential cost (2^x) pulls cleanly away with modest key growth.
+% House visual system: Libertinus, Cinzel Decorative, indigo, ink, qv.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  ax/.style={draw=ink!55, line width=0.55pt, -{Stealth[length=3.6pt, width=2.8pt]}},
+  note/.style={font=\scriptsize\itshape, text=ink!62},
+  tag/.style={draw=thc!45, line width=0.45pt, fill=white, rounded corners=2.5pt,
+              inner xsep=4pt, inner ysep=2.2pt, text height=1.6ex, text depth=0.4ex},
+  hatch/.style={pattern={Lines[angle=45, distance=2.8pt, line width=0.3pt]}, pattern color=qv!20},
+}
+\newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.6)$)--($(#2)+(1.8,0)$)--($(#2)+(0,-2.6)$)--($(#2)+(-1.8,0)$)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+\node[head] at (196,216) {Easy, Hard, and M\kern0.4pt o\kern0.7pt ore's Law};
+
+% Plot origin at (46,32), x: 46..356 (width 310), y: 32..196 (height 164)
+% Coordinate mapping: u in [0, 8.2] -> x = 46 + u*36.5
+%                     v in [0, 145] -> y = 32 + v*1.12
+\def\ox{46}
+\def\oy{32}
+
+% ---- Hatched "feasible / breakable" band representing adversarial compute ----
+% Today's compute frontier: v = 22 -> y = 56.6
+% Future Moore's Law frontier: v = 54 -> y = 92.5
+\fill[qv!5] (\ox,\oy) rectangle (352,92.5);
+\fill[hatch] (\ox,\oy) rectangle (352,56.6);
+
+% Today's frontier line (labeled cleanly on the LEFT, where both curves hug the x-axis)
+\draw[qv!70, line width=0.55pt] (\ox,56.6) -- (352,56.6);
+\node[note, text=qv!85!black, anchor=north west] at (\ox+8,53.5) {adversary compute today};
+
+% Future Moore's Law frontier line (also cleanly on the LEFT)
+\draw[qv!65, line width=0.55pt, dash pattern=on 2.2pt off 1.8pt] (\ox,92.5) -- (352,92.5);
+\node[note, text=qv!85!black, anchor=south west] at (\ox+8,95) {after Moore's Law doublings};
+
+% Upward doubling arrow cleanly in open space on the left (x = 76)
+\draw[qv!75, line width=0.55pt, -{Stealth[length=3.4pt,width=2.6pt]}] (70,58.5) -- (70,90.5);
+\node[note, text=qv!85!black, anchor=west] at (76,74.5) {biennial doubling};
+
+% ---- Axes ----
+\draw[ax] (\ox,\oy) -- (360,\oy);
+\draw[ax] (\ox,\oy) -- (\ox,199);
+\node[font=\footnotesize, text=thc!85!black, anchor=north east] at (358,\oy-7) {key length $x$};
+\node[font=\footnotesize, text=thc!85!black, anchor=south east, rotate=90] at (\ox-11,197) {computational steps};
+
+% Subtle ticks on x-axis
+\foreach \u in {1,...,8} {
+  \pgfmathsetmacro{\px}{\ox + \u*36.5}
+  \draw[ink!35, line width=0.4pt] (\px,\oy) -- (\px,\oy-3);
+}
+
+% ---- Polynomial curve: v = u^2 (in ink!55) ----
+\draw[ink!55, line width=0.95pt]
+  plot[domain=0:8.1, samples=80, smooth] ({\ox + \x*36.5}, {\oy + (\x*\x)*1.12});
+
+% Intersection of x^2 with future frontier: u = sqrt(54) = 7.348 -> x = 314.2, y = 92.5
+\dmd{qv}{314.2,92.5}
+\node[tag, draw=ink!40, anchor=north west] at (260,72) {polynomial ($x^2$)};
+\node[note, anchor=north west] at (261,54) {fast --- overtaken};
+
+% ---- Exponential curve: v = 2^u (in deep indigo thc) ----
+% Hits y=195 (v=145.5) around u = 7.18; place curve slightly earlier by plotting 2^(u+0.7)?
+% Keep exact 2^u so visual intersections at u=2,4 are mathematically true!
+% At u=4.46: 2^u = 22 (today's frontier); u=5.75: 2^u = 54 (future frontier); u=6.75: 2^u = 107.7
+\draw[thc!85, line width=1.15pt]
+  plot[domain=0:7.12, samples=100, smooth] ({\ox + \x*36.5}, {\oy + (2^(\x))*1.12});
+
+% Label exponential curve cleanly in the vast upper-left whitespace
+\node[tag, anchor=east] at (266,178) {exponential ($2^x$)};
+\node[note, text=thc!80!black, anchor=east] at (266,162) {inversion cost pulls away};
+\draw[thc!45, line width=0.45pt] (266,178) -- (301,178);
+
+% ---- Highlight modest key increase +Δx outpacing Moore's Law ----
+\pgfmathsetmacro{\xa}{\ox + 5.75*36.5} % 255.9
+\pgfmathsetmacro{\ya}{\oy + 53.8*1.12} % 92.3
+\pgfmathsetmacro{\xb}{\ox + 6.75*36.5} % 292.4
+\pgfmathsetmacro{\yb}{\oy + 107.7*1.12} % 152.6
+
+\dmd{thc}{\xa,\ya}
+\dmd{thc}{\xb,\yb}
+
+% Dashed right-triangle step showing +Δx doubles the height cleanly above the frontier
+\draw[thc!60, line width=0.5pt, dash pattern=on 1.8pt off 1.5pt]
+  (\xa,\ya) -- (\xb,\ya) -- (\xb,\yb);
+\node[font=\scriptsize, text=thc!85!black, anchor=north] at ({0.5*(\xa+\xb)},\ya-4) {$+\Delta x$};
+\node[font=\scriptsize\itshape, text=thc!85!black, anchor=west, align=left] at (\xb+5,{0.5*(\ya+\yb)+5})
+  {modest key growth\\outruns hardware};
+
+% Mark the crossover where 2^x clears today's frontier
+\pgfmathsetmacro{\xc}{\ox + 4.46*36.5}
+\dmd{thc}{\xc,56.6}
+
+% Bottom subtle note
+\node[note, anchor=west] at (\ox,12) {shaded band: work within an adversary's reach; above the frontier lies practical security};
+
+\end{tikzpicture}
+\end{document}

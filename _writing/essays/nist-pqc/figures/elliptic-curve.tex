@@ -1,0 +1,138 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{libertinust1math}
+\usetikzlibrary{calc,arrows.meta}
+
+% ---------------------------------------------------------------
+% Elliptic curve y^2 = x^3 - x + 1 over the reals, illustrating the
+% geometric chord-and-tangent group law: the secant through P and Q
+% meets the curve at a third point R; reflecting R across the x-axis
+% defines P + Q.
+% Exact verified points:
+%   P = (-1.2000, -0.68702)
+%   Q = ( 0.4000,  0.81486)
+%   R = ( 1.6811,  2.01741)
+%   P+Q = (1.6811, -2.01741)
+% House visual system: Libertinus, Cinzel Decorative, indigo, ink, qv.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{prc}{HTML}{3F5BB0}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+\definecolor{qs}{HTML}{2C7A4B}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sect/.style={font=\small\scshape, text=thc!85!black, anchor=base west},
+  note/.style={font=\scriptsize\itshape, text=ink!62},
+  ax/.style={draw=ink!35, line width=0.45pt, -{Stealth[length=3.4pt, width=2.6pt]}},
+  roundel/.style={circle, draw=ink!70, line width=0.45pt, fill=white, minimum size=9.5pt,
+                  font=\scriptsize, inner sep=0pt},
+}
+\newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.7)$)--($(#2)+(1.9,0)$)--($(#2)+(0,-2.7)$)--($(#2)+(-1.9,0)$)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+\node[head] at (200,224) {Elliptic Curves};
+
+% Coordinate mapping for curve plot (left side):
+% Origin (0,0) at (114, 114); scale sx = 54pt per unit, sy = 36pt per unit
+% x in [-1.3247, 2.18] -> px in [42.5, 231.7]
+% y in [-2.65, 2.65]   -> py in [18.6, 209.4]
+\def\ox{114}
+\def\oy{114}
+\def\sx{54}
+\def\sy{36}
+
+% Subtle framing backdrop for plot area
+\draw[thc!25, line width=0.45pt, rounded corners=5pt] (16,18) rectangle (244,206);
+
+% ---- Axes ----
+\draw[ax] (24,\oy) -- (238,\oy);
+\draw[ax] (\ox,24) -- (\ox,201);
+\node[font=\scriptsize\itshape, text=ink!55, anchor=north east] at (237,\oy-4) {$x$};
+\node[font=\scriptsize\itshape, text=ink!55, anchor=north west] at (\ox+4,200) {$y$};
+
+% ---- Curve y^2 = x^3 - x + 1 clipped neatly inside the plot frame ----
+\begin{scope}
+  \clip[rounded corners=4.5pt] (16.5,18.5) rectangle (243.5,205.5);
+  \draw[thc!85, line width=1.1pt]
+    plot[domain=-1.84:1.84, samples=160, smooth]
+    ({\ox + (-1.324718 + \x*\x)*\sx},
+     {\oy + (\x * sqrt((\x*\x)*(\x*\x) - 3*1.324718*(\x*\x) + (3*1.324718*1.324718 - 1)))*\sy});
+\end{scope}
+
+% Subtle equation label inside plot
+\node[font=\footnotesize, text=thc!85!black, anchor=north west] at (24,199) {$y^2 = x^3 - x + 1$};
+
+% ---- Exact verified points ----
+% P = (-1.2, -0.68702)
+% Q = ( 0.4,  0.81486)
+% R = ( 1.68111,  2.01741)
+% PQ = (1.68111, -2.01741)
+\coordinate (P)  at ({\ox + (-1.2)*\sx},    {\oy + (-0.68702)*\sy});
+\coordinate (Q)  at ({\ox + (0.4)*\sx},     {\oy + (0.81486)*\sy});
+\coordinate (R)  at ({\ox + (1.68111)*\sx}, {\oy + (2.01741)*\sy});
+\coordinate (PQ) at ({\ox + (1.68111)*\sx}, {\oy + (-2.01741)*\sy});
+
+% ---- Secant line through P, Q, R (extended slightly past P and R) ----
+% Line: y = 0.93868*x + 0.43939
+\draw[ink!70, line width=0.65pt]
+  ({\ox + (-1.52)*\sx}, {\oy + (0.93868*(-1.52) + 0.43939)*\sy})
+  --
+  ({\ox + (1.96)*\sx},  {\oy + (0.93868*(1.96) + 0.43939)*\sy});
+
+% ---- Vertical reflection line from R to P+Q ----
+\draw[qv!75, line width=0.65pt, dash pattern=on 2pt off 1.7pt, -{Stealth[length=3.8pt, width=2.9pt]},
+      shorten >=4.2pt, shorten <=3.2pt]
+  (R) -- (PQ);
+
+% Tiny right-angle tick at x-axis showing symmetric reflection
+\coordinate (RX) at ({\ox + (1.68111)*\sx}, \oy);
+\draw[ink!35, line width=0.4pt] ($(RX)+(0,4)$) -- ($(RX)+(-4,4)$) -- ($(RX)+(-4,0)$);
+
+% ---- Point markers ----
+\dmd{thc}{P}
+\dmd{thc}{Q}
+% R is an intermediate intersection: open circle
+\fill[white] (R) circle (2.6pt);
+\draw[ink!80, line width=0.7pt] (R) circle (2.6pt);
+% P+Q is the resulting group sum: crimson diamond with subtle halo
+\dmd{qv}{PQ}
+\draw[qv!60, line width=0.45pt] (PQ) circle (4.5pt);
+
+% ---- Point labels ----
+\node[font=\footnotesize, text=thc!90!black, anchor=south east] at ($(P)+(-5,2)$) {$P$};
+\node[font=\footnotesize, text=thc!90!black, anchor=south east] at ($(Q)+(-3,4)$) {$Q$};
+\node[font=\footnotesize, text=ink!85, anchor=south east]        at ($(R)+(-4,3)$) {$R$};
+\node[font=\footnotesize, text=qv, anchor=north east]            at ($(PQ)+(-5,-2)$) {$P + Q$};
+\node[note, text=qv!85!black, anchor=west] at ($(RX)+(4,18)$) {reflect};
+
+% =================== Right Panel: Group Law Steps ===================
+\begin{scope}[shift={(260,6)}]
+  \node[sect] at (0,192) {The Group Law};
+
+  \node[roundel] at (5,167) {1};
+  \node[anchor=base west] at (15,164.5) {Draw a line through $P$ and $Q$};
+  \node[note, anchor=north west, align=left] at (15,159) {every secant meets the cubic\\at a unique third point $R$};
+
+  \node[roundel] at (5,123) {2};
+  \node[anchor=base west] at (15,120.5) {Reflect $R$ across the $x$-axis};
+  \node[note, anchor=north west, align=left] at (15,115) {the mirror image defines the\\group sum $P + Q$};
+
+  \node[roundel] at (5,79) {3};
+  \node[anchor=base west] at (15,76.5) {Repeat over a finite field};
+  \node[note, anchor=north west, align=left] at (15,71) {computing $kP = P + \dots + P$\\is fast; recovering $k$ is the\\elliptic-curve discrete log};
+
+  \draw[thc!30, line width=0.45pt] (0,34) -- (128,34);
+  \node[note, anchor=north west, align=left] at (0,29) {NIST P-256 and Curve25519\\live in these cyclic groups};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{libertinust1math}
+\usetikzlibrary{calc,arrows.meta}
+
+% ---------------------------------------------------------------
+% Learning with Errors (LWE):
+% A secret lattice intersection A*s is displaced by a small random
+% error vector e ("gust of wind"), yielding the public noisy point
+% b = A*s + e. Noise destroys exact periodicity, thwarting the
+% quantum Fourier transform.
+% House visual system: Libertinus, Cinzel Decorative, indigo, ink, qv.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{prc}{HTML}{3F5BB0}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sect/.style={font=\small\scshape, text=thc!85!black, anchor=base west},
+  note/.style={font=\scriptsize\itshape, text=ink!62},
+  tag/.style={draw=thc!45, line width=0.45pt, fill=white, rounded corners=2.5pt,
+              inner xsep=5pt, inner ysep=2.8pt, text height=1.7ex, text depth=0.45ex},
+  frame/.style={draw=thc!45, line width=0.5pt, rounded corners=6pt},
+  errvec/.style={draw=qv, line width=1.0pt, -{Stealth[length=4pt, width=3pt]}},
+}
+\newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.7)$)--($(#2)+(1.9,0)$)--($(#2)+(0,-2.7)$)--($(#2)+(-1.9,0)$)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+\node[head] at (200,222) {Learning with Errors};
+
+% =================== Left: Lattice & Noise Window ===================
+\draw[frame] (8,20) rectangle (244,204);
+
+\begin{scope}
+  \clip[rounded corners=5.5pt] (8.5,20.5) rectangle (243.5,203.5);
+
+  % Skewed lattice: u = (42, 9), v = (13, 38)
+  \coordinate (O) at (38,62);
+  \def\ux{42} \def\uy{9}
+  \def\vx{13} \def\vy{38}
+
+  % Subtle hairline lattice grid
+  \foreach \j in {-3,...,6} {
+    \draw[thc!15, line width=0.45pt]
+      ($(O)+(-3*\ux+\j*\vx, -3*\uy+\j*\vy)$) -- ($(O)+(7*\ux+\j*\vx, 7*\uy+\j*\vy)$);
+  }
+  \foreach \i in {-2,...,7} {
+    \draw[thc!15, line width=0.45pt]
+      ($(O)+(\i*\ux-3*\vx, \i*\uy-3*\vy)$) -- ($(O)+(\i*\ux+6*\vx, \i*\uy+6*\vy)$);
+  }
+
+  % Secret intersection As at (i=2, j=1): (135, 118)
+  % Error vector e = (15, -10) -> b = (150, 108)
+  % Verified distances from b:
+  %   AS (2,1) = (135,118): 18.0pt (unique closest!)
+  %   C1 (3,0) = (164, 89): 23.6pt
+  %   C2 (3,1) = (177,127): 33.0pt
+  %   C3 (2,0) = (122, 80): 39.6pt
+  \coordinate (AS) at ($(O)+(2*\ux+\vx, 2*\uy+\vy)$);
+  \coordinate (B)  at ($(AS)+(15,-10)$);
+  \coordinate (C1) at ($(O)+(3*\ux, 3*\uy)$);
+  \coordinate (C2) at ($(O)+(3*\ux+\vx, 3*\uy+\vy)$);
+
+  % Soft Gaussian-like noise cloud / search uncertainty zone around b
+  \fill[qv!5] (B) circle (36pt);
+  \fill[qv!7] (B) circle (21pt);
+  \draw[qv!45, line width=0.5pt, dash pattern=on 2pt off 1.8pt] (B) circle (36pt);
+
+  % Subtle dotted ambiguous paths to competing nearby lattice points
+  \draw[ink!35, line width=0.45pt, dash pattern=on 1.2pt off 1.6pt] (B) -- (C1);
+  \draw[ink!35, line width=0.45pt, dash pattern=on 1.2pt off 1.6pt] (B) -- (C2);
+
+  % Lattice vertices
+  \foreach \i in {-1,...,6} {
+    \foreach \j in {-2,...,5} {
+      \fill[thc!62] ($(O)+(\i*\ux+\j*\vx, \i*\uy+\j*\vy)$) circle (1.75pt);
+    }
+  }
+
+  % Secret intersection As: double indigo ring
+  \fill[white] (AS) circle (4.2pt);
+  \draw[thc!90, line width=0.65pt] (AS) circle (4.2pt);
+  \fill[thc!90] (AS) circle (2.1pt);
+
+  % Error vector e ("gust of wind") from As to b
+  \draw[errvec, shorten >=3.2pt, shorten <=4.4pt] (AS) -- (B);
+
+  % Noisy public point b = As + e
+  \dmd{qv}{B}
+  \draw[qv!60, line width=0.45pt] (B) circle (4.6pt);
+
+  % Clean labels with crisp spacing so grid lines and dotted paths never clash
+  \node[font=\footnotesize, text=thc!90!black, fill=white, inner sep=1.2pt,
+        anchor=south east] at ($(AS)+(-5,5)$) {$\mathbf{A}\mathbf{s}$};
+  \node[font=\footnotesize, text=qv, anchor=south west] at ($(AS)+(8,-2)$) {$\mathbf{e}$};
+  \node[font=\footnotesize, text=qv!90!black, anchor=north east] at ($(B)+(-5,-4.5)$) {$\mathbf{b}$};
+  \node[note, fill=white, inner xsep=2pt, inner ysep=1pt,
+        anchor=north] at ($(B)+(0,-40)$) {nearby candidate intersections};
+\end{scope}
+
+% =================== Right Panel: Explanation ===================
+\begin{scope}[shift={(258,4)}]
+  \node[sect] at (0,192) {The Problem};
+
+  % Equation pill
+  \node[tag, anchor=north west] at (0,181) {$\mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \pmod q$};
+
+  % Legend item 1: secret intersection
+  \fill[white] (5,146) circle (3.4pt);
+  \draw[thc!90, line width=0.6pt] (5,146) circle (3.4pt);
+  \fill[thc!90] (5,146) circle (1.7pt);
+  \node[anchor=base west] at (14,143.5) {Secret point $\mathbf{A}\mathbf{s}$};
+  \node[note, anchor=north west, align=left] at (14,138) {hidden intersection on\\the periodic grid};
+
+  % Legend item 2: noise vector
+  \draw[qv, line width=0.9pt, -{Stealth[length=3.4pt,width=2.6pt]}] (0,108) -- (10,108);
+  \node[anchor=base west] at (14,105.5) {Random error $\mathbf{e}$};
+  \node[note, anchor=north west, align=left] at (14,100) {``a gust of wind'' knocking\\the point off the lattice};
+
+  % Legend item 3: noisy observation
+  \dmd{qv}{5,70}
+  \node[anchor=base west] at (14,67.5) {Noisy sample $\mathbf{b}$};
+  \node[note, anchor=north west, align=left] at (14,62) {recovering $\mathbf{s}$ reduces to\\worst-case lattice problems};
+
+  % Bottom key takeaway aligned cleanly with frame bottom
+  \draw[thc!30, line width=0.45pt] (0,40) -- (132,40);
+  \node[note, anchor=north west, align=left] at (0,35) {noise breaks exact periodicity ---\\defeating the quantum Fourier\\transform};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

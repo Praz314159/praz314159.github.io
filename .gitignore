@@ -2,3 +2,24 @@ _site/
 .jekyll-cache/
 .sass-cache/
 .DS_Store
+
+# Writing workspace build artifacts
+_writing/tools/node_modules/
+_writing/tools/__pycache__/
+_writing/.preview/
+_writing/**/*.aux
+_writing/**/*.log
+_writing/**/*.bcf
+_writing/**/*.run.xml
+_writing/**/*.out
+_writing/**/figures/*.pdf
+_writing/**/figures/*.png
+_writing/**/figures/sketches/*.pdf
+_writing/**/figures/sketches/*.png
+_writing/**/main.pdf
+
+# Keep unpublished drafts and raw source files local (public repo)
+_writing/essays/cryptographic-hardening/
+_writing/papers/*.pdf
+_writing/papers/*.jpg
+_writing/papers/metachess/*.pdf

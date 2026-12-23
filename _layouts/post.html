@@ -1,10 +1,45 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | {{ site.title }}</title>
+{% if page.original_url %}
+  <link rel="canonical" href="{{ page.original_url }}">
+{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/writing/math.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/writing/essay.css?v=3' | relative_url }}">
+</head>
+<body>
+  <nav class="essay-nav" aria-label="Site navigation">
+    <a href="{{ '/writing/' | relative_url }}">← Writing</a>
+    <a href="{{ '/' | relative_url }}" class="essay-nav-home">{{ site.title }}</a>
+  </nav>
 <article>
-  <div class="page-header">
-    <h1 class="title">{{ page.title }}</h1>
-    <p class="desc">{{ page.date | date: "%B %-d, %Y" }}</p>
-  </div>
-  {{ content }}
+
+  <header>
+    <h1>{{ page.title }}</h1>
+{% if page.byline %}
+    <p class="byline">{{ page.byline }}</p>
+{% elsif page.date %}
+    <p class="byline">{{ site.title }} · {{ page.date | date: "%B %-d, %Y" }}</p>
+{% endif %}
+    <span class="ornament" aria-hidden="true"></span>
+  </header>
+
+{% if page.publication %}
+  <aside class="authors-note">
+    <p><strong>Originally Published</strong> in <em>{{ page.publication }}</em>{% if page.date %} on {{ page.date | date: "%B %-d, %Y" }}{% endif %}.{% if page.original_url %} <a href="{{ page.original_url }}" rel="noopener">Read the original ↗</a>{% endif %}</p>
+  </aside>
+{% endif %}
+
+{{ content }}
+
+  <footer class="essay-footer">
+    <a href="{{ '/writing/' | relative_url }}">← All writing</a>
+    <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </footer>
 </article>
+<script defer src="{{ '/assets/writing/sidenotes.js?v=1' | relative_url }}"></script>
+</body>
+</html>

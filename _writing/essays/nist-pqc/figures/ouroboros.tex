@@ -1,0 +1,114 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{libertinust1math}
+\usetikzlibrary{calc,arrows.meta}
+
+% ---------------------------------------------------------------
+% The Discrete Logarithm & cyclic group ("ouroboros"):
+% Repeatedly multiplying by a generator x modulo a prime p steps
+% around a finite closed wheel of length p in pseudorandom order,
+% swallowing its own tail at x^p = 1. Forward exponentiation x^k is
+% fast; inverting y to recover tick k scales with the circumference.
+% House visual system: Libertinus, Cinzel Decorative, indigo, ink, qv.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{prc}{HTML}{3F5BB0}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sect/.style={font=\small\scshape, text=thc!85!black},
+  note/.style={font=\scriptsize\itshape, text=ink!62, align=center},
+  tag/.style={draw=thc!45, line width=0.45pt, fill=white, rounded corners=2.5pt,
+              inner xsep=4.5pt, inner ysep=2.4pt, text height=1.65ex, text depth=0.45ex},
+  qtag/.style={draw=qv!55, line width=0.45pt, fill=white, rounded corners=2.5pt,
+              inner xsep=4.5pt, inner ysep=2.4pt, text height=1.65ex, text depth=0.45ex},
+}
+\newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.8)$)--($(#2)+(2.0,0)$)--($(#2)+(0,-2.8)$)--($(#2)+(-2.0,0)$)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+% Wheel centered at (200, 114), radius R = 74pt
+\coordinate (O) at (200,114);
+\def\R{74}
+\def\Ri{52}
+
+\node[head] at (200,236) {The Discrete Logarithm};
+
+% Soft annular ring fill
+\fill[thc!4] (O) circle (\R);
+\fill[white] (O) circle (\Ri);
+
+% Subtle radial spokes (16 ticks around the wheel, every 22.5 deg)
+\foreach \i in {0,...,15} {
+  \pgfmathsetmacro{\ang}{90 - \i*22.5}
+  \draw[thc!18, line width=0.4pt] ($(O)+(\ang:\Ri)$) -- ($(O)+(\ang:\R)$);
+}
+
+% Outer & inner hairline rims
+\draw[thc!60, line width=0.7pt] (O) circle (\R);
+\draw[thc!28, line width=0.45pt] (O) circle (\Ri);
+
+% ---- Forward arc: easy exponentiation from x^0 (90 deg) clockwise to x^k = y (-135 deg) ----
+\draw[thc!80, line width=0.95pt, -{Stealth[length=4pt,width=3pt]}]
+  ($(O)+(86:63)$) arc[start angle=86, end angle=-131, radius=63];
+
+% ---- Ouroboros wrap-around arrow from x^{p-1} (112.5 deg) back to x^0 = 1 (90 deg) ----
+\draw[ink!60, line width=0.6pt, -{Stealth[length=3.4pt,width=2.6pt]}]
+  ($(O)+(111:82)$) arc[start angle=111, end angle=94, radius=82];
+\node[note, anchor=south east] at ($(O)+(114:89)$) {cycle closes};
+
+% ---- Tick diamonds around the wheel ----
+\foreach \i in {1,2,3,4,5,6,7,8,9,11,12,13,14,15} {
+  \pgfmathsetmacro{\ang}{90 - \i*22.5}
+  \dmd{thc!55}{$(O)+(\ang:\R)$}
+}
+% Highlighted origin (x^0 = 1)
+\fill[white] ($(O)+(90:\R)$) circle (3.6pt);
+\draw[thc!85, line width=0.75pt] ($(O)+(90:\R)$) circle (3.6pt);
+\fill[thc!85] ($(O)+(90:\R)$) circle (1.5pt);
+
+% Highlighted target y = x^k at i=10 (angle = -135 deg)
+\coordinate (Y) at ($(O)+(-135:\R)$);
+\dmd{qv}{Y}
+\draw[qv!60, line width=0.5pt] (Y) circle (4.8pt);
+
+% ---- Labels around the wheel ----
+\node[font=\footnotesize, text=thc!90!black, anchor=south] at ($(O)+(90:\R+8)$)
+  {$x^0 = 1$\,{\scriptsize\color{ink!55}$(= x^p)$}};
+\node[anchor=south west] at ($(O)+(67.5:\R+6)$) {$x^1$};
+\node[anchor=west]       at ($(O)+(45:\R+7)$)   {$x^2$};
+\node[anchor=west]       at ($(O)+(22.5:\R+7)$) {$x^3$};
+\node[font=\footnotesize, text=ink!50, anchor=west] at ($(O)+(-22.5:\R+8)$) {$\vdots$};
+\node[anchor=north east] at ($(Y)+(-4,-6)$) {\color{qv}$x^k = y$};
+\node[font=\footnotesize, text=ink!50, anchor=east] at ($(O)+(165:\R+8)$) {$\vdots$};
+\node[anchor=south east] at ($(O)+(112.5:\R+6)$) {$x^{p-1}$};
+
+% ---- Center caption inside the wheel ----
+\node[sect] at ($(O)+(0,10)$) {Cyclic Group};
+\node[note] at ($(O)+(0,-5)$) {$p$ residues in\\pseudorandom order};
+\node[font=\scriptsize, text=thc!75, anchor=north] at ($(O)+(0,-21)$) {$\times x \pmod p$};
+
+% ---- Right callout: Forward (easy) — leader joins the forward arc midway between spokes ----
+\draw[thc!50, line width=0.45pt] ($(O)+(-11.25:63)$) -- (295,101.7);
+\node[tag, anchor=west] at (295,101.7) {forward: $x, k \mapsto y$};
+\node[note, anchor=north west, align=left] at (296,89) {easy (fast modular\\exponentiation)};
+
+% ---- Left callout: Inverse (hard) — leader horizontally aligned with target Y ----
+\draw[qv!60, line width=0.45pt, dash pattern=on 1.8pt off 1.5pt]
+  ($(Y)+(-7,0)$) -- (105,61.7);
+\node[qtag, anchor=east] at (105,61.7) {\color{qv}inverse: $x, y \mapsto k$};
+\node[note, anchor=north east, align=right] at (104,49) {hard --- prod in the dark\\for tick $k$ among $p$ stops};
+
+% Bottom scale note
+\node[note] at (200,14) {each additional bit in $p$ doubles the circumference of the wheel};
+
+\end{tikzpicture}
+\end{document}

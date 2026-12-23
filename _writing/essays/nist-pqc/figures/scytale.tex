@@ -1,0 +1,171 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usetikzlibrary{calc,arrows.meta,patterns.meta}
+
+% ---------------------------------------------------------------
+% The Spartan scytale: a parchment ribbon wound around a baton of
+% fixed circumference (the symmetric key), reading "RETURN HOME OR DIE"
+% along the cylinder's axis; unwound below for transit, the same ribbon
+% yields the transposed ciphertext "RNOEHRTODUMIREE".
+% House visual system: Libertinus, Cinzel Decorative, indigo & ink.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{prc}{HTML}{3F5BB0}
+\definecolor{imc}{HTML}{7F92D6}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sect/.style={font=\small\scshape, text=thc!85!black},
+  note/.style={font=\scriptsize\itshape, text=ink!62, align=center},
+  let/.style={font=\footnotesize\scshape, text=ink},
+  letKey/.style={font=\footnotesize\scshape, text=thc!90!black},
+  hatch/.style={pattern={Lines[angle=45, distance=2.6pt, line width=0.3pt]}, pattern color=thc!25},
+  dim/.style={draw=ink!55, line width=0.45pt, {Stealth[length=3pt,width=2.3pt]}-{Stealth[length=3pt,width=2.3pt]}},
+  lance/.pic={
+    \draw[line width=0.65pt] (0,1.9) -- (0,18.5);
+    \fill (0,10.1) -- (1.1,8.2) -- (0,6.3) -- (-1.1,8.2) -- cycle;
+    \fill (0,25) .. controls (0.4,22) and (1.5,19.6) .. (2.4,17.2)
+          -- (0,18.3) -- (-2.4,17.2) .. controls (-1.5,19.6) and (-0.4,22) .. (0,25) -- cycle;
+    \draw[line width=0.55pt] (0,1.0) circle (1.0pt);
+  },
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+\node[head] at (204,218) {The Spartan Scytale};
+
+% ======================= Top: Wound on Baton =======================
+\node[sect, anchor=west] at (20,192) {Encrypted on the Baton};
+\node[note, anchor=east] at (388,192) {plaintext reads along the axis};
+
+% Cylinder geometry: centered at y=144, radius ry=25, x from 86 to 346
+\def\cy{144}
+\def\ry{25}
+\def\rx{8.5}
+
+% Subtle back-turns of the ribbon peeking behind baton
+\foreach \i in {0,...,4} {
+  \pgfmathsetmacro{\xL}{116 + \i*40}
+  \fill[thc!12, draw=thc!45, line width=0.4pt]
+    (\xL+18, \cy+\ry) -- (\xL+38, \cy+\ry) -- (\xL+28, \cy-\ry) -- (\xL+8, \cy-\ry) -- cycle;
+}
+
+% Main rod body
+\fill[thc!6] (86,\cy-\ry) -- (346,\cy-\ry)
+  arc[start angle=-90, end angle=90, x radius=\rx, y radius=\ry]
+  -- (86,\cy+\ry) -- cycle;
+\draw[thc!70, line width=0.65pt]
+  (86,\cy+\ry) -- (346,\cy+\ry)
+  arc[start angle=90, end angle=-90, x radius=\rx, y radius=\ry]
+  -- (86,\cy-\ry);
+
+% Left end-cap (hatched wood cross-section)
+\fill[white] (86,\cy) ellipse[x radius=\rx, y radius=\ry];
+\fill[hatch] (86,\cy) ellipse[x radius=\rx, y radius=\ry];
+\draw[thc!75, line width=0.65pt] (86,\cy) ellipse[x radius=\rx, y radius=\ry];
+
+% Diameter / key dimension indicator on the left
+\draw[ink!30, line width=0.4pt] (70,\cy+\ry) -- (83,\cy+\ry);
+\draw[ink!30, line width=0.4pt] (70,\cy-\ry) -- (83,\cy-\ry);
+\draw[dim] (73,\cy-\ry+1) -- (73,\cy+\ry-1);
+\node[note, anchor=east, align=right] at (67,\cy) {unique\\diameter\\{\color{thc!85!black}\upshape(key)}};
+
+% Front helical parchment strips wound around cylinder
+\foreach \i/\ra/\rb/\rc in {
+  0/r/n/o,
+  1/e/h/r,
+  2/t/o/d,
+  3/u/m/i,
+  4/r/e/e
+} {
+  \pgfmathsetmacro{\x}{114 + \i*40}
+  \pgfmathsetmacro{\w}{25}
+  \pgfmathsetmacro{\s}{8}
+  \fill[white]
+    (\x+\s, \cy+\ry) -- (\x+\s+\w, \cy+\ry) -- (\x+\w, \cy-\ry) -- (\x, \cy-\ry) -- cycle;
+  \fill[thc!5]
+    (\x+0.64*\s, \cy+7.5) -- (\x+0.64*\s+\w, \cy+7.5)
+    -- (\x+0.36*\s+\w, \cy-7.5) -- (\x+0.36*\s, \cy-7.5) -- cycle;
+  \draw[thc!65, line width=0.55pt]
+    (\x+\s, \cy+\ry) -- (\x, \cy-\ry)
+    (\x+\s+\w, \cy+\ry) -- (\x+\w, \cy-\ry);
+  \draw[thc!50, line width=0.45pt]
+    (\x+\s, \cy+\ry) -- (\x+\s+\w, \cy+\ry)
+    (\x, \cy-\ry) -- (\x+\w, \cy-\ry);
+
+  \node[letKey] at (\x+0.80*\s+0.5*\w, \cy+15) {\ra};
+  \node[let]    at (\x+0.50*\s+0.5*\w, \cy)    {\rb};
+  \node[let]    at (\x+0.20*\s+0.5*\w, \cy-15) {\rc};
+}
+
+% Subtle horizontal reading arrows along the right end of the baton
+\draw[thc!60, line width=0.45pt, -{Stealth[length=3.2pt,width=2.4pt]}] (319,\cy+15) -- (340,\cy+15);
+\draw[ink!45, line width=0.45pt, -{Stealth[length=3.2pt,width=2.4pt]}] (316,\cy)    -- (340,\cy);
+\draw[ink!45, line width=0.45pt, -{Stealth[length=3.2pt,width=2.4pt]}] (313,\cy-15) -- (340,\cy-15);
+
+% Plaintext readout beside right end of cylinder
+\node[font=\scriptsize, text=thc!85!black, anchor=west] at (362,\cy+15) {\scshape retur};
+\node[font=\scriptsize, text=ink!80, anchor=west]       at (362,\cy)    {\scshape nhome};
+\node[font=\scriptsize, text=ink!80, anchor=west]       at (362,\cy-15) {\scshape ordie};
+\draw[thc!35, line width=0.45pt] (358,\cy+19) -- (358,\cy-19);
+
+% ==================== Transition: Lance Arrow ====================
+\begin{scope}[ink]
+  \pic[rotate=180] at (204,109) {lance};
+\end{scope}
+\node[note, anchor=west] at (212,96) {ribbon unwound for transit};
+
+% ===================== Bottom: Unwound Ribbon =====================
+\node[sect, anchor=west] at (20,74) {Unwound Ciphertext};
+\node[note, anchor=east] at (388,74) {same length, same letters, same frequencies};
+
+% Long horizontal parchment strip from x=24 to x=384, y from 40 to 60
+\def\ryb{50}
+\fill[white] (24,\ryb-10) rectangle (384,\ryb+10);
+\draw[thc!65, line width=0.55pt] (24,\ryb-10) rectangle (384,\ryb+10);
+
+% Highlight cells for row-1 letters (every 3rd letter)
+\foreach \t in {0,1,2,3,4} {
+  \pgfmathsetmacro{\cx}{24 + \t*72}
+  \fill[thc!8] (\cx+0.5,\ryb-9.5) rectangle (\cx+23.5,\ryb+9.5);
+}
+
+% Subtle vertical fold ticks dividing the 5 turns
+\foreach \t in {1,2,3,4} {
+  \pgfmathsetmacro{\tx}{24 + \t*72}
+  \draw[thc!30, line width=0.45pt, dash pattern=on 1.5pt off 1.5pt] (\tx,\ryb-10) -- (\tx,\ryb+10);
+}
+
+% The 15 letters in unwound ribbon order
+\foreach \ch [count=\k from 0] in {r,n,o,e,h,r,t,o,d,u,m,i,r,e,e} {
+  \pgfmathsetmacro{\lx}{36 + \k*24}
+  \pgfmathtruncatemacro{\isfirst}{mod(\k,3)==0 ? 1 : 0}
+  \ifnum\isfirst=1
+    \node[letKey] at (\lx,\ryb) {\ch};
+  \else
+    \node[let] at (\lx,\ryb) {\ch};
+  \fi
+}
+
+% Turn brackets below ribbon
+\foreach \t [count=\n from 1] in {0,1,2,3,4} {
+  \pgfmathsetmacro{\bxL}{28 + \t*72}
+  \pgfmathsetmacro{\bxR}{92 + \t*72}
+  \pgfmathsetmacro{\bxM}{60 + \t*72}
+  \draw[ink!30, line width=0.4pt] (\bxL,\ryb-14) -- (\bxL,\ryb-16) -- (\bxR,\ryb-16) -- (\bxR,\ryb-14);
+  \node[note, anchor=north] at (\bxM,\ryb-18.5) {turn \n};
+}
+
+% Subtle key legend at bottom
+\fill[thc!8, draw=thc!45, line width=0.35pt] (105,12) rectangle (113,19);
+\node[note, anchor=west] at (117,15.5) {letters from the first row ({\upshape\scshape r\,e\,t\,u\,r}) scatter at fixed intervals of 3};
+
+\end{tikzpicture}
+\end{document}

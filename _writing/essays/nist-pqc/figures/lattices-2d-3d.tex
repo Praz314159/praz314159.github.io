@@ -1,0 +1,231 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{libertinust1math}
+\usetikzlibrary{calc,arrows.meta}
+
+% ---------------------------------------------------------------
+% Lattices in two and three dimensions:
+% Left: a skewed 2D lattice spanned by basis vectors b_1, b_2, with a
+% target point t and its unique nearest lattice point v (easy by eye).
+% Right: a 3D lattice spanned by b_1, b_2, b_3 in axonometric projection,
+% depth-cued to show how rapidly the local neighborhood grows with dimension.
+% House visual system: Libertinus, Cinzel Decorative, indigo, ink, qv.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{prc}{HTML}{3F5BB0}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sect/.style={font=\small\scshape, text=thc!85!black, anchor=north west},
+  note/.style={font=\scriptsize\itshape, text=ink!62},
+  frame/.style={draw=thc!45, line width=0.5pt, rounded corners=6pt},
+  vec/.style={draw=thc!90, line width=0.95pt, -{Stealth[length=4pt, width=3pt]}},
+  arr/.style={draw=qv!85, line width=0.65pt, -{Stealth[length=3.6pt, width=2.8pt]}},
+}
+\newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.7)$)--($(#2)+(1.9,0)$)--($(#2)+(0,-2.7)$)--($(#2)+(-1.9,0)$)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+\node[head] at (250,224) {Lattices in Two and Three Dimensions};
+
+% =================== Framing Panels ===================
+\draw[frame] (0,18) rectangle (236,208);
+\draw[frame] (252,18) rectangle (500,208);
+
+\node[sect] at (10,201) {Two Dimensions};
+\node[note, anchor=north east] at (226,199.5) {nearest point is immediate};
+
+\node[sect] at (262,201) {Three Dimensions};
+\node[note, anchor=north east] at (490,199.5) {neighbors multiply with dimension};
+
+% =================== Left: 2D Lattice ===================
+% Origin at (70, 74); skewed basis b1 = (38, 8), b2 = (14, 34)
+\begin{scope}
+  \clip (8,26) rectangle (228,184);
+
+  \coordinate (O2) at (62,72);
+  \def\ax{38} \def\ay{8}
+  \def\bx{14} \def\by{34}
+
+  % Subtle grid lines spanning the clipped window
+  \foreach \j in {-3,...,5} {
+    \draw[thc!15, line width=0.45pt]
+      ($(O2)+(-4*\ax+\j*\bx, -4*\ay+\j*\by)$) -- ($(O2)+(7*\ax+\j*\bx, 7*\ay+\j*\by)$);
+  }
+  \foreach \i in {-3,...,6} {
+    \draw[thc!15, line width=0.45pt]
+      ($(O2)+(\i*\ax-4*\bx, \i*\ay-4*\by)$) -- ($(O2)+(\i*\ax+6*\bx, \i*\ay+6*\by)$);
+  }
+
+  % Shaded fundamental parallelepiped (0, b1, b1+b2, b2)
+  \fill[thc!8]
+    (O2) -- ($(O2)+(\ax,\ay)$) -- ($(O2)+(\ax+\bx,\ay+\by)$) -- ($(O2)+(\bx,\by)$) -- cycle;
+
+  % Lattice points
+  \foreach \i in {-2,...,5} {
+    \foreach \j in {-2,...,4} {
+      \fill[thc!65] ($(O2)+(\i*\ax+\j*\bx, \i*\ay+\j*\by)$) circle (1.75pt);
+    }
+  }
+
+  % Basis vectors b1 and b2
+  \draw[vec] (O2) -- ($(O2)+(\ax,\ay)$);
+  \draw[vec] (O2) -- ($(O2)+(\bx,\by)$);
+  \node[font=\footnotesize, text=thc!90!black, anchor=north] at ($(O2)+(0.56*\ax, 0.56*\ay-5)$) {$\mathbf{b}_1$};
+  \node[font=\footnotesize, text=thc!90!black, anchor=east]  at ($(O2)+(0.54*\bx-4, 0.54*\by+2)$) {$\mathbf{b}_2$};
+
+  % Highlighted origin
+  \fill[white] (O2) circle (2.8pt);
+  \draw[thc!90, line width=0.7pt] (O2) circle (2.8pt);
+  \fill[thc!90] (O2) circle (1.1pt);
+  \node[font=\scriptsize, text=ink!65, anchor=north east] at ($(O2)+(-3,-3)$) {$\mathbf{0}$};
+
+  % Closest-vector target t near (i=2, j=2): v = O2 + 2*b1 + 2*b2 = (166, 156)
+  % Put target at t = v + (-14, -10) = (152, 146)
+  \coordinate (V2) at ($(O2)+(2*\ax+2*\bx, 2*\ay+2*\by)$);
+  \coordinate (T2) at ($(V2)+(-13,-9)$);
+
+  % Soft search ball centered at target t reaching nearest lattice point v
+  \fill[qv!6] (T2) circle (15.8pt);
+  \draw[qv!55, line width=0.5pt, dash pattern=on 1.8pt off 1.5pt] (T2) circle (15.8pt);
+
+  % Highlighted nearest vertex v
+  \fill[thc!95] (V2) circle (2.3pt);
+  \draw[thc!95, line width=0.5pt] (V2) circle (4.1pt);
+
+  % Target diamond & arrow to nearest intersection
+  \draw[arr, shorten >=4.2pt, shorten <=2pt] (T2) -- (V2);
+  \dmd{qv}{T2}
+
+  % Labels cleanly placed in open space
+  \node[font=\scriptsize\itshape, text=qv!90!black, fill=white, inner sep=1.2pt,
+        anchor=north east] at ($(T2)+(-3,-3.5)$) {target $\mathbf{t}$};
+  \node[font=\scriptsize\itshape, text=thc!90!black, fill=white, inner sep=1.2pt,
+        anchor=south] at ($(V2)+(2,6)$) {nearest $\mathbf{v}$};
+\end{scope}
+
+% =================== Right: 3D Lattice ===================
+% Axonometric 3D basis vectors in pt:
+%   e1 (right-front) = (40, -7)
+%   e2 (back-right)  = (23, 18)
+%   e3 (up-skewed)   = (6, 38)
+% 3x3x3 lattice: i, j, k in {0, 1, 2}
+% Origin at (310, 56) -> spans x: 310..448, y: 42..168 (centered in 252..500!)
+\begin{scope}
+  \coordinate (O3) at (308,58);
+  \def\ux{42} \def\uy{-6}
+  \def\vx{24} \def\vy{18}
+  \def\wx{5}  \def\wy{38}
+
+  % Shaded fundamental parallelepiped (0..1 along each basis vector)
+  \coordinate (P000) at (O3);
+  \coordinate (P100) at ($(O3)+(\ux,\uy)$);
+  \coordinate (P010) at ($(O3)+(\vx,\vy)$);
+  \coordinate (P001) at ($(O3)+(\wx,\wy)$);
+  \coordinate (P110) at ($(O3)+(\ux+\vx,\uy+\vy)$);
+  \coordinate (P101) at ($(O3)+(\ux+\wx,\uy+\wy)$);
+  \coordinate (P011) at ($(O3)+(\vx+\wx,\vy+\wy)$);
+  \coordinate (P111) at ($(O3)+(\ux+\vx+\wx,\uy+\vy+\wy)$);
+
+  % Visible faces of the fundamental cell (subtle indigo depth shading)
+  \fill[thc!7]  (P000) -- (P100) -- (P101) -- (P001) -- cycle; % front face
+  \fill[thc!13] (P100) -- (P110) -- (P111) -- (P101) -- cycle; % right face
+  \fill[thc!5]  (P001) -- (P101) -- (P111) -- (P011) -- cycle; % top face
+
+  % Draw back-to-front by j = 2 (furthest), j = 1 (mid), j = 0 (front)
+  % First: depth edges (connecting j=0->2)
+  \foreach \i in {0,1,2} {
+    \foreach \k in {0,1,2} {
+      \draw[thc!16, line width=0.4pt]
+        ($(O3)+(\i*\ux+\k*\wx, \i*\uy+\k*\wy)$) --
+        ($(O3)+(\i*\ux+2*\vx+\k*\wx, \i*\uy+2*\vy+\k*\wy)$);
+    }
+  }
+
+  % Layer j = 2 (back layer, faintest)
+  \foreach \k in {0,1,2} {
+    \draw[thc!13, line width=0.38pt]
+      ($(O3)+(2*\vx+\k*\wx, 2*\vy+\k*\wy)$) -- ($(O3)+(2*\ux+2*\vx+\k*\wx, 2*\uy+2*\vy+\k*\wy)$);
+  }
+  \foreach \i in {0,1,2} {
+    \draw[thc!13, line width=0.38pt]
+      ($(O3)+(\i*\ux+2*\vx, \i*\uy+2*\vy)$) -- ($(O3)+(\i*\ux+2*\vx+2*\wx, \i*\uy+2*\vy+2*\wy)$);
+  }
+  \foreach \i in {0,1,2} {
+    \foreach \k in {0,1,2} {
+      \fill[thc!26] ($(O3)+(\i*\ux+2*\vx+\k*\wx, \i*\uy+2*\vy+\k*\wy)$) circle (1.35pt);
+    }
+  }
+
+  % Layer j = 1 (middle layer)
+  \foreach \k in {0,1,2} {
+    \draw[thc!20, line width=0.42pt]
+      ($(O3)+(\vx+\k*\wx, \vy+\k*\wy)$) -- ($(O3)+(2*\ux+\vx+\k*\wx, 2*\uy+\vy+\k*\wy)$);
+  }
+  \foreach \i in {0,1,2} {
+    \draw[thc!20, line width=0.42pt]
+      ($(O3)+(\i*\ux+\vx, \i*\uy+\vy)$) -- ($(O3)+(\i*\ux+\vx+2*\wx, \i*\uy+\vy+2*\wy)$);
+  }
+  \foreach \i in {0,1,2} {
+    \foreach \k in {0,1,2} {
+      \fill[thc!50] ($(O3)+(\i*\ux+\vx+\k*\wx, \i*\uy+\vy+\k*\wy)$) circle (1.6pt);
+    }
+  }
+
+  % Layer j = 0 (front layer, crispest)
+  \foreach \k in {0,1,2} {
+    \draw[thc!30, line width=0.48pt]
+      ($(O3)+(\k*\wx, \k*\wy)$) -- ($(O3)+(2*\ux+\k*\wx, 2*\uy+\k*\wy)$);
+  }
+  \foreach \i in {0,1,2} {
+    \draw[thc!30, line width=0.48pt]
+      ($(O3)+(\i*\ux, \i*\uy)$) -- ($(O3)+(\i*\ux+2*\wx, \i*\uy+2*\wy)$);
+  }
+  \foreach \i in {0,1,2} {
+    \foreach \k in {0,1,2} {
+      \fill[thc!85] ($(O3)+(\i*\ux+\k*\wx, \i*\uy+\k*\wy)$) circle (1.9pt);
+    }
+  }
+
+  % Crisp edges on the shaded fundamental parallelepiped
+  \draw[thc!55, line width=0.5pt]
+    (P100) -- (P101) -- (P001) -- (P011) -- (P111) -- (P101)
+    (P100) -- (P110) -- (P111);
+
+  % Basis vectors b1, b2, b3
+  \draw[vec] (P000) -- (P100);
+  \draw[vec, draw=thc!65] (P000) -- (P010);
+  \draw[vec] (P000) -- (P001);
+
+  \node[font=\footnotesize, text=thc!90!black, anchor=north] at ($(P000)+(0.52*\ux, 0.52*\uy-5)$) {$\mathbf{b}_1$};
+  \node[font=\footnotesize, text=thc!75!black, anchor=south east] at ($(P000)+(0.52*\vx+3, 0.52*\vy+4)$) {$\mathbf{b}_2$};
+  \node[font=\footnotesize, text=thc!90!black, anchor=east]  at ($(P000)+(0.52*\wx-4, 0.52*\wy)$) {$\mathbf{b}_3$};
+
+  % Origin marker
+  \fill[white] (P000) circle (2.8pt);
+  \draw[thc!90, line width=0.7pt] (P000) circle (2.8pt);
+  \fill[thc!90] (P000) circle (1.1pt);
+  \node[font=\scriptsize, text=ink!65, anchor=north east] at ($(P000)+(-3,-3)$) {$\mathbf{0}$};
+
+  % Interior target point inside the upper-right cell (i=1..2, j=0..1, k=1..2)
+  \coordinate (V3) at ($(O3)+(\ux+\vx+\wx, \uy+\vy+\wy)$);
+  \coordinate (T3) at ($(V3)+(16,12)$);
+  \draw[arr, shorten >=2.8pt, shorten <=2pt] (T3) -- (V3);
+  \dmd{qv}{T3}
+  \node[font=\scriptsize\itshape, text=qv!90!black,
+        anchor=south east] at ($(T3)+(-3,2.5)$) {$\mathbf{t}$};
+\end{scope}
+
+% Bottom unifying annotation
+\node[note, anchor=center] at (250,6) {shaded cells: fundamental domains spanned by the basis; cryptographic lattices operate in $d \approx 500\text{--}1000$ dimensions};
+
+\end{tikzpicture}
+\end{document}

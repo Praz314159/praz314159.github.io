@@ -7,3 +7,4 @@ markdown: kramdown
 permalink: /writing/:year/:month/:title/
 exclude:
   - README.md
+  - _writing

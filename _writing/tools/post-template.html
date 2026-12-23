@@ -1,0 +1,32 @@
+---
+layout: post
+title: "$title$"
+$if(byline)$
+byline: "$byline$"
+$endif$
+$if(description)$
+description: "$description$"
+$endif$
+$if(date)$
+date: $date$
+$endif$
+$if(slug)$
+slug: $slug$
+$endif$
+$if(section)$
+section: $section$
+$endif$
+$if(publication)$
+publication: "$publication$"
+$endif$
+$if(original_url)$
+original_url: "$original_url$"
+$endif$
+$if(thumbnail)$
+thumbnail: "$thumbnail$"
+$endif$
+---
+<!-- Generated from _writing/essays/$slug$/essay.md by `make -C _writing`; edit the Markdown, not this file. -->
+{% raw %}
+$body$
+{% endraw %}

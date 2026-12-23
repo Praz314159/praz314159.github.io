@@ -1,9 +1,7 @@
 :root {
-  --bg: #fff; --fg: #000; --muted: #828282; --theme: #0f766e;
+  color-scheme: light;
+  --bg: #fff; --fg: #000; --muted: #828282; --theme: #065f46;
   --rule: rgba(0, 0, 0, .1); --footer-bg: #1c1c1d; --footer-fg: #e8e8e8;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #1c1c1d; --fg: #e8e8e8; --muted: #9a9a9a; --theme: #2dd4bf; --rule: rgba(255, 255, 255, .12); --footer-bg: #000; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 72px; }
@@ -33,10 +31,191 @@ main { flex: 1; padding-top: 2rem; padding-bottom: 3rem; }
 .page-header { margin-bottom: 1.5rem; }
 .title { font-size: 2.5rem; font-weight: 300; margin: 0; line-height: 1.2; }
 .title b { font-weight: 700; }
-.desc { margin: .3rem 0 0; }
-.profile { float: right; width: 30%; margin: 0 0 1rem 1.5rem; }
-.profile img { width: 100%; border-radius: 4px; box-shadow: 0 2px 5px rgba(0, 0, 0, .16); }
-.more-info { font-size: .9rem; text-align: right; margin-top: .5rem; }
+.desc { margin: .3rem 0 0; color: var(--muted); font-size: 1.02rem; }
+
+/* Homepage two-column hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-text { flex: 1; min-width: 0; }
+.hero-bio { margin-top: 1.15rem; }
+.hero-bio p { margin: 0 0 .75rem; }
+.hero-bio p:last-child { margin-bottom: 0; }
+.hero-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  margin: 1.1rem 0 0;
+  font-size: .92rem;
+}
+.hero-links li { margin: 0; }
+.hero-links li + li::before {
+  content: "·";
+  color: var(--muted);
+  margin: 0 .65rem;
+}
+.hero-portrait {
+  flex: 0 0 225px;
+  width: 225px;
+}
+.hero-photo {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .16);
+}
+.content > h3:first-child { margin-top: 0; }
+
+/* Animated editorial Pabu portrait */
+.pabu-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 660 / 720;
+  overflow: visible;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pabu-stage:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.pabu-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.pabu-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pabu-tail {
+  z-index: 1;
+  transform-origin: 54.13% 73.78%;
+  will-change: transform;
+}
+.pabu-back-collar {
+  z-index: 2;
+}
+.pabu-head-group {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: 35.68% 54.67%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.pabu-ear-l {
+  z-index: 1;
+  transform-origin: 29.37% 12.22%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.pabu-ear-r {
+  z-index: 1;
+  transform-origin: 54.37% 23.33%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.pabu-head-neck { z-index: 2; }
+.pabu-blink-half { z-index: 3; opacity: 0; }
+.pabu-blink-closed { z-index: 4; opacity: 0; }
+.pabu-front-body {
+  position: relative;
+  z-index: 4;
+}
+
+/* Friendly hover state: slight curious tilt & perked ears */
+.pabu-stage.is-hovering .pabu-head-group { transform: rotate(3.4deg); }
+.pabu-stage.is-hovering .pabu-ear-l { transform: rotate(-3.5deg); }
+.pabu-stage.is-hovering .pabu-ear-r { transform: rotate(4.2deg); }
+
+/* Click / tap happy greeting state */
+.pabu-stage.is-happy .pabu-head-group {
+  transform: rotate(-2.6deg);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Quiet organic micro-keyframes */
+@keyframes pabu-twitch-r {
+  0%   { transform: rotate(0deg); }
+  26%  { transform: rotate(6.5deg); }
+  58%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pabu-twitch-l {
+  0%   { transform: rotate(0deg); }
+  26%  { transform: rotate(-6deg); }
+  58%  { transform: rotate(1.8deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pabu-ear-perk-l {
+  32%  { transform: rotate(-7deg); }
+  66%  { transform: rotate(-2.8deg); }
+}
+@keyframes pabu-ear-perk-r {
+  32%  { transform: rotate(7.5deg); }
+  66%  { transform: rotate(3deg); }
+}
+@keyframes pabu-tail-settle {
+  0%   { transform: rotate(0deg); }
+  45%  { transform: rotate(3.2deg); }
+  78%  { transform: rotate(-1.2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pabu-tail-swish {
+  0%   { transform: rotate(0deg); }
+  28%  { transform: rotate(-3.2deg); }
+  64%  { transform: rotate(4.5deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pabu-tail-wag {
+  0%   { transform: rotate(0deg); }
+  18%  { transform: rotate(-4.2deg); }
+  40%  { transform: rotate(5.2deg); }
+  62%  { transform: rotate(-3.6deg); }
+  82%  { transform: rotate(3.2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pabu-head-glance {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(2.4deg); }
+  70%  { transform: rotate(2.1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.pabu-twitch-r   { animation: pabu-twitch-r 0.44s cubic-bezier(0.3, 0, 0.2, 1); }
+.pabu-twitch-l   { animation: pabu-twitch-l 0.44s cubic-bezier(0.3, 0, 0.2, 1); }
+.pabu-ear-perk-l { animation: pabu-ear-perk-l 0.58s cubic-bezier(0.22, 1, 0.36, 1); }
+.pabu-ear-perk-r { animation: pabu-ear-perk-r 0.58s cubic-bezier(0.22, 1, 0.36, 1); }
+.pabu-tail-settle { animation: pabu-tail-settle 1.6s cubic-bezier(0.42, 0, 0.25, 1); }
+.pabu-tail-swish  { animation: pabu-tail-swish 1.05s cubic-bezier(0.37, 0, 0.25, 1); }
+.pabu-tail-wag    { animation: pabu-tail-wag 1.1s cubic-bezier(0.37, 0, 0.25, 1); }
+.pabu-head-glance { animation: pabu-head-glance 2.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pabu-stage *,
+  .pabu-stage.is-hovering *,
+  .pabu-stage.is-happy * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
 h3 { font-size: 1.5rem; font-weight: 400; margin: 2.2rem 0 .8rem; clear: none; }
 ul { padding-left: 1.2rem; }
 li { margin-bottom: .8rem; }
@@ -52,9 +231,19 @@ pre { overflow-x: auto; }
 
 footer { background: var(--footer-bg); color: var(--footer-fg); font-size: .75rem; padding: 12px 0; text-align: center; }
 
-@media (max-width: 576px) {
-  .profile { float: none; width: 100%; margin: 0 0 1rem; }
-  .more-info { text-align: left; }
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.4rem;
+  }
+  .hero-portrait {
+    flex: none;
+    width: 180px;
+    align-self: center;
+  }
   .navbar nav a { margin: 0 1rem 0 0; }
 }
 
@@ -67,3 +256,45 @@ footer { background: var(--footer-bg); color: var(--footer-fg); font-size: .75re
 }
 .content li > strong:first-child ~ a:hover { background: var(--theme); color: var(--bg); text-decoration: none; }
 .content li em { color: var(--muted); }
+
+/* Expandable editorial note under a paper entry (e.g., Douglas Hofstadter on MetaChess) */
+.paper-note {
+  white-space: normal;
+  margin-top: .35rem;
+  font-size: .88rem;
+}
+.paper-note summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--theme);
+  cursor: pointer;
+  list-style: none;
+  font-weight: 400;
+  user-select: none;
+}
+.paper-note summary::-webkit-details-marker { display: none; }
+.paper-note summary::before {
+  content: "▸";
+  font-size: .78em;
+  display: inline-block;
+  transition: transform .18s ease;
+}
+.paper-note[open] summary::before { transform: rotate(90deg); }
+.paper-note summary:hover { text-decoration: underline; }
+.paper-note blockquote {
+  margin: .5rem 0 .25rem;
+  padding: .65rem .95rem;
+  border-left: 2px solid rgba(6, 95, 70, .35);
+  background: #f6faf8;
+  color: #2c2c2c;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.paper-note blockquote p { margin: 0; }
+.paper-note-sig {
+  margin-top: .45rem;
+  color: var(--muted);
+  font-size: .84rem;
+  font-style: italic;
+}

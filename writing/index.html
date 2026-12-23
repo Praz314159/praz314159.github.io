@@ -1,16 +1,69 @@
 ---
 layout: default
 title: writing
+writing_index: true
 ---
-<div class="page-header">
-  <h1 class="title">writing</h1>
+<div class="writing-shell">
+  <header class="writing-header">
+    <h1>Writing</h1>
+    <span class="writing-ornament" aria-hidden="true"></span>
+  </header>
+
+  {% assign essays = site.posts | where_exp: "p", "p.section != 'published'" %}
+  {% assign published = site.posts | where: "section", "published" %}
+
+  {% if essays.size > 0 %}
+  <section aria-labelledby="heading-essays">
+    <h2 id="heading-essays" class="writing-section-head">Essays</h2>
+    <ul class="essay-rows">
+      {% for post in essays %}
+      <li>
+        <a class="essay-row-link" href="{{ post.url | relative_url }}">
+          {% if post.thumbnail %}
+          <span class="essay-thumb">
+            <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" decoding="async">
+          </span>
+          {% endif %}
+          <span class="essay-body">
+            <span class="essay-eyebrow">{% if post.publication %}{{ post.publication }} · {% endif %}{{ post.date | date: "%B %Y" }}</span>
+            <span class="essay-title">{{ post.title }}</span>
+            {% if post.description %}<span class="essay-deck">{{ post.description }}</span>{% endif %}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if essays.size > 0 and published.size > 0 %}
+  <div class="writing-divider" aria-hidden="true"><span></span></div>
+  {% endif %}
+
+  {% if published.size > 0 %}
+  <section aria-labelledby="heading-interviews">
+    <h2 id="heading-interviews" class="writing-section-head">Interviews &amp; Criticism</h2>
+    <ul class="gallery-grid">
+      {% for post in published %}
+      <li>
+        <a class="gallery-link" href="{{ post.url | relative_url }}">
+          {% if post.thumbnail %}
+          <span class="gallery-art">
+            <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" decoding="async">
+          </span>
+          {% endif %}
+          <span class="gallery-rule" aria-hidden="true"></span>
+          <span class="gallery-eyebrow">{% if post.publication %}{{ post.publication }} · {% endif %}{{ post.date | date: "%B %Y" }}</span>
+          <span class="gallery-title">{{ post.title }}</span>
+          {% if post.description %}<span class="gallery-deck">{{ post.description }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if site.posts.size == 0 %}
+  <p class="muted">No posts yet.</p>
+  {% endif %}
 </div>
-{% if site.posts.size > 0 %}
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li><span class="muted">{{ post.date | date: "%b %-d, %Y" }}</span><br><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-  {% endfor %}
-</ul>
-{% else %}
-<p class="muted">No posts yet.</p>
-{% endif %}

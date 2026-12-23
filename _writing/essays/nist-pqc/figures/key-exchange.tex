@@ -1,0 +1,177 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usepackage{libertinust1math}
+\usetikzlibrary{calc,arrows.meta,patterns.meta}
+
+% ---------------------------------------------------------------
+% Diffie-Hellman key exchange via the paint-mixing analogy:
+% Alice and Bob share a public burgundy base, mix in private marigold
+% and off-cyan paints, exchange the resulting squash orange and blunted
+% teal across an open channel, and each add their own secret to arrive
+% independently at the same cool mint shared key.
+% House visual system: Libertinus, Cinzel Decorative, indigo & ink,
+% with muted editorial paint swatches. Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{qv}{HTML}{B0392B}
+
+% Muted museum-grade editorial pigments matching the essay's exact paint names
+\definecolor{burgundy}{HTML}{7A293D}
+\definecolor{marigold}{HTML}{C6922E}
+\definecolor{offcyan}{HTML}{3B8296}
+\definecolor{squash}{HTML}{B26236}
+\definecolor{bteal}{HTML}{4A6C73}
+\definecolor{mint}{HTML}{3E8569}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  col/.style={font=\small\scshape, text=thc!85!black, anchor=base},
+  pub/.style={font=\small\scshape, text=ink!60, anchor=base},
+  note/.style={font=\scriptsize\itshape, text=ink!62, align=center},
+  qty/.style={font=\scriptsize, text=ink!65},
+  plabel/.style={font=\footnotesize, text=ink, align=center},
+  panel/.style={draw=thc!55, fill=thc!5, line width=0.55pt, rounded corners=5pt},
+  secbox/.style={draw=thc!45, fill=white, line width=0.45pt, rounded corners=2.5pt},
+  roundel/.style={circle, draw=ink!70, line width=0.5pt, fill=white, minimum size=10pt,
+                  font=\scriptsize, inner sep=0pt},
+  arr/.style={draw=ink!55, line width=0.55pt, -{Stealth[length=3.8pt, width=2.9pt]}},
+  xarr/.style={draw=thc!75, line width=0.65pt, -{Stealth[length=4pt, width=3pt]}},
+}
+
+% Paint swatch medallion: \swatch{color}{x,y}{radius}
+\newcommand{\swatch}[3]{%
+  \fill[white] (#2) circle (#3+1.4pt);
+  \fill[#1] (#2) circle (#3);
+  \draw[ink!45, line width=0.45pt] (#2) circle (#3+1.4pt);
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+\node[head] at (260,322) {Diffie--Hellman Key Exchange};
+
+% =================== Three-column backdrop ===================
+% Left: Alice (private), x: 24..188
+\draw[panel] (24,18) rectangle (188,302);
+\node[col]  at (106,287) {Alice};
+\node[note] at (106,277) {private};
+
+% Center: Public channel, x: 198..322
+\draw[ink!30, line width=0.5pt, dash pattern=on 2.2pt off 2pt] (198,18) -- (198,302);
+\draw[ink!30, line width=0.5pt, dash pattern=on 2.2pt off 2pt] (322,18) -- (322,302);
+\node[pub]  at (260,287) {Public Channel};
+\node[note] at (260,277) {visible to all};
+
+% Right: Bob (private), x: 332..496
+\draw[panel] (332,18) rectangle (496,302);
+\node[col]  at (414,287) {Bob};
+\node[note] at (414,277) {private};
+
+% =================== Stage 1: Public Paint ===================
+\node[roundel] at (8,248) {1};
+
+\swatch{burgundy}{260,248}{7.5pt}
+\node[plabel, anchor=north] at (260,235) {rich burgundy};
+\node[qty, anchor=north]    at (260,225) {$\tfrac{1}{4}$\,cup};
+
+% Distribute public paint to Alice and Bob
+\draw[arr] (246,248) -- (146,248) -- (146,217);
+\draw[arr] (274,248) -- (374,248) -- (374,217);
+
+% =================== Stage 2: Secret Choice & First Mix ===================
+\node[roundel] at (8,203) {2};
+
+% Alice's private paint
+\draw[secbox] (34,186) rectangle (118,220);
+\swatch{marigold}{49,203}{6.2pt}
+\node[plabel, anchor=west] at (61,207) {marigold};
+\node[qty, anchor=west]    at (61,197.5) {$\tfrac{1}{4}$\,cup \itshape(secret)};
+
+\node[font=\footnotesize, text=ink!60] at (130,203) {$+$};
+\swatch{burgundy}{146,203}{5.4pt}
+
+% Bob's private paint
+\draw[secbox] (402,186) rectangle (486,220);
+\swatch{offcyan}{417,203}{6.2pt}
+\node[plabel, anchor=west] at (429,207) {off-cyan};
+\node[qty, anchor=west]    at (429,197.5) {$\tfrac{1}{2}$\,cup \itshape(secret)};
+
+\node[font=\footnotesize, text=ink!60] at (390,203) {$+$};
+\swatch{burgundy}{374,203}{5.4pt}
+
+% Down arrows into intermediate mixtures
+\draw[arr] (114,182) -- (114,164);
+\draw[arr] (406,182) -- (406,164);
+\node[note, anchor=west] at (119,173) {mix};
+\node[note, anchor=east] at (401,173) {mix};
+
+% Intermediate mixtures (placed cleanly inward so outer secret wire has clear margin!)
+\swatch{squash}{114,151}{7.5pt}
+\node[plabel, anchor=west] at (128,154) {squash orange};
+\node[qty, anchor=west]    at (128,144.5) {$\tfrac{1}{2}$\,cup};
+
+\swatch{bteal}{406,151}{7.5pt}
+\node[plabel, anchor=east] at (392,154) {blunted teal};
+\node[qty, anchor=east]    at (392,144.5) {$\tfrac{3}{4}$\,cup};
+
+% =================== Stage 3: Open Exchange ===================
+\node[roundel] at (8,123) {3};
+
+% Crossing arrows across the public channel (leaving cleanly from bottom of swatches, clearing labels)
+\draw[xarr] (114,140) .. controls (165,128) and (295,112) .. (370,101);
+\draw[xarr] (406,140) .. controls (355,128) and (225,112) .. (150,101);
+
+\node[fill=white, inner xsep=5pt, inner ysep=4pt, note] at (260,119) {exchanged openly};
+
+% Eavesdropper note in center column
+\draw[ink!25, line width=0.4pt] (212,68) -- (308,68);
+\node[note, text=qv!85!black] at (260,56) {eavesdropper sees};
+\node[note] at (260,42) {burgundy, squash orange,\\blunted teal --- cannot unmix};
+
+% =================== Stage 4: Final Mix -> Shared Secret ===================
+\node[roundel] at (8,64) {4};
+
+% Clean outer-margin dashed wires bringing Alice's and Bob's own secrets down
+\draw[thc!50, line width=0.45pt, dash pattern=on 1.6pt off 1.4pt, -{Stealth[length=3pt,width=2.3pt]}]
+  (49,186) -- (49,99) -- (94,99);
+\node[note, text=thc!75, anchor=east, align=right] at (45,142) {own\\secret};
+
+\draw[thc!50, line width=0.45pt, dash pattern=on 1.6pt off 1.4pt, -{Stealth[length=3pt,width=2.3pt]}]
+  (471,186) -- (471,99) -- (426,99);
+\node[note, text=thc!75, anchor=west, align=left] at (475,142) {own\\secret};
+
+% Alice receives blunted teal, mixes with her secret marigold
+\swatch{marigold}{104,99}{5.6pt}
+\node[font=\footnotesize, text=ink!60] at (120,99) {$+$};
+\swatch{bteal}{136,99}{5.6pt}
+
+% Bob receives squash orange, mixes with his secret off-cyan
+\swatch{squash}{384,99}{5.6pt}
+\node[font=\footnotesize, text=ink!60] at (400,99) {$+$};
+\swatch{offcyan}{416,99}{5.6pt}
+
+% Down arrows to cool mint
+\draw[arr] (120,89) -- (120,71);
+\draw[arr] (400,89) -- (400,71);
+
+% Shared secret swatches with generous bottom clearance inside panels
+\swatch{mint}{120,56}{8.2pt}
+\node[plabel, anchor=north] at (120,42) {\bfseries cool mint};
+\node[qty, anchor=north]    at (120,32) {$1$\,cup \itshape(shared key)};
+
+\swatch{mint}{400,56}{8.2pt}
+\node[plabel, anchor=north] at (400,42) {\bfseries cool mint};
+\node[qty, anchor=north]    at (400,32) {$1$\,cup \itshape(shared key)};
+
+% Bottom link certifying both arrived at the identical secret
+\draw[mint!75, line width=0.6pt] (120,14) -- (120,6) -- (400,6) -- (400,14);
+\node[fill=white, inner xsep=5pt, font=\scriptsize\itshape, text=mint!85!black] at (260,6)
+  {identical symmetric key --- no envoy necessary};
+
+\end{tikzpicture}
+\end{document}

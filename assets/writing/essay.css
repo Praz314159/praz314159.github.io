@@ -1,0 +1,566 @@
+/* Editorial essay stylesheet: Libertinus Serif for body text, Libertinus
+   small caps for section heads, Cinzel Decorative for titles, and the
+   figures' indigo and ink palette. Always rendered on light paper so
+   TikZ/SVG diagrams maintain crisp contrast. */
+
+@font-face { font-family: "Libertinus Serif"; src: url(fonts/LibertinusSerif-Regular.woff2) format("woff2");
+             font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url(fonts/LibertinusSerif-Italic.woff2) format("woff2");
+             font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url(fonts/LibertinusSerif-Semibold.woff2) format("woff2");
+             font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cinzel Decorative"; src: url(fonts/CinzelDecorative-Regular.woff2) format("woff2");
+             font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --paper:  #FFFFFF;
+  --ink:    #2A2A2A;   /* figure: ink */
+  --indigo: #22398C;   /* figure: theory, the deepest layer */
+  --mid:    #3F5BB0;   /* figure: primitives and protocols */
+  --muted:  #646a78;
+  --rule:   #C3CBEA;   /* a light tint of the figure's implementation hue */
+  --measure: 34rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 19px;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+@media (min-width: 900px) { html { font-size: 20px; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Libertinus Serif", "Iowan Old Style", Palatino, Georgia, serif;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- quiet, non-sticky site navigation ---------- */
+.essay-nav {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1.6rem 1.25rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.essay-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-style: italic;
+}
+.essay-nav a:hover {
+  color: var(--indigo);
+  text-decoration: underline;
+}
+.essay-nav .essay-nav-home {
+  font-style: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+article {
+  position: relative;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem 1.25rem 6rem;
+}
+/* standalone previews without .essay-nav keep the full top margin */
+body > article:first-child {
+  padding-top: 4.5rem;
+}
+
+.essay-footer {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.essay-footer a {
+  color: var(--muted);
+  text-decoration: none;
+  font-style: italic;
+}
+.essay-footer a:hover {
+  color: var(--indigo);
+  text-decoration: underline;
+}
+
+/* ---------- title block ---------- */
+header { text-align: center; margin-bottom: 3rem; }
+h1 {
+  font-family: "Cinzel Decorative", "Libertinus Serif", serif;
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.byline { margin: 0.9rem 0 0; color: var(--muted); font-style: italic; }
+
+/* The open diamond from the figure's bullets and lance knots, as an ornament. */
+.ornament, hr {
+  display: block;
+  width: 7px; height: 10px;
+  margin: 1.6rem auto 0;
+  border: 0;
+  background: none;
+}
+.ornament::before, hr::before {
+  content: "";
+  display: block;
+  width: 100%; height: 100%;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%, 50% 0,
+                     50% 16%, 16% 50%, 50% 84%, 84% 50%, 50% 16%);
+}
+hr { margin: 2.4rem auto; }
+
+/* ---------- author's note / editorial preface ---------- */
+.authors-note {
+  margin: 0 0 2.6rem;
+  padding: 0.9rem 1.15rem;
+  border-left: 2px solid var(--rule);
+  background: #F7F8FC;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.authors-note p { text-align: left; hyphens: none; }
+.authors-note p + p { margin-top: 0.8em; }
+.authors-note strong:first-child {
+  font-weight: 400;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--indigo);
+}
+
+/* ---------- text ---------- */
+p {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+p + p { margin-top: 1.6em; }        /* paragraphs separated by one blank line, no indent */
+@media (max-width: 520px) { p { text-align: left; } }
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+  color: var(--indigo);
+  line-height: 1.35;
+  margin: 3rem 0 1rem;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--mid);
+  margin: 2rem 0 0.6rem;
+}
+
+a { color: var(--indigo); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 0.1em; }
+a:focus-visible { outline: 2px solid var(--mid); outline-offset: 2px; border-radius: 2px; }
+
+em { font-style: italic; }
+strong { font-weight: 600; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.84em; }
+
+blockquote {
+  margin: 1.4rem 0 1.4rem 1.5em;
+  padding-left: 1em;
+  border-left: 1px solid var(--rule);
+  color: #3a3d46;
+}
+blockquote p { text-align: left; }
+
+/* ---------- math ----------
+   LaTeX in essay.md is turned into MathML at build time by Temml
+   (_writing/tools/render-math.mjs); math.css is Temml's Libertinus stylesheet. */
+math.tml-display {
+  margin: 1.2rem 0;
+  overflow-x: auto;                  /* long equations scroll on narrow screens */
+  overflow-y: hidden;
+}
+.math-error { color: #B0392B; font-size: 0.85em; }
+
+/* ---------- interview Q&A & editorial utilities ---------- */
+.speaker {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--indigo);
+  font-weight: 600;
+  margin-right: 0.3em;
+}
+.epigraph {
+  margin: 0 0 2rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.epigraph p { text-align: left; }
+.sources-list {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.sources-list li + li { margin-top: 0.35rem; }
+
+/* ---------- figures ---------- */
+/* Figures break out of the text measure. Every figure is drawn at the same
+   type size in TikZ, so each is shown at the same scale: its natural width
+   (--w, in pt, set by the build) over the widest figure's (the stack, ~660pt).
+   Below 600px the widest figure scrolls sideways instead of shrinking its type. */
+body { counter-reset: figure; }
+figure {
+  margin: 2.6rem 0;
+  width: min(100vw - 2.5rem, 64rem);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  --widest: 660;
+}
+figure:not(.unnumbered) {
+  counter-increment: figure;
+}
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+figure img.portrait {
+  max-width: min(100%, 18rem);
+}
+figure img.vignette {
+  max-width: min(100%, 20rem);
+  max-height: 20rem;
+  width: auto;
+}
+figure img.key-sig {
+  max-width: min(100%, 9.5rem);
+}
+figure img[style*="--w"]:not(.textwidth) {
+  max-width: none;
+  width: calc(100% * var(--w) / var(--widest));
+  min-width: calc(600px * var(--w) / var(--widest));
+}
+/* A figure marked {.textwidth} or a non-TikZ photo sits in the text column
+   instead of breaking out. */
+figure:has(> img.textwidth),
+figure:has(> img:not([style*="--w"])),
+figure.unnumbered {
+  width: auto;
+  left: auto;
+  transform: none;
+}
+figure img.textwidth { width: 100%; min-width: 0; max-width: 100%; }
+
+figcaption {
+  max-width: calc(var(--measure) - 2.5rem);   /* line up with the text column */
+  margin: 0.85rem auto 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+figcaption:empty { display: none; }
+figcaption p { text-align: left; }
+figure:not(.unnumbered) figcaption::before {   /* automatic "Figure n." */
+  content: "Figure " counter(figure) ".";
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  margin-right: 0.35em;
+}
+figcaption, figcaption p { display: block; }
+figcaption p { display: inline; }
+
+/* ---------- footnotes, sidenotes & margin annotations ---------- */
+/* Legacy Pandoc bottom footnotes (fallback if an HTML post isn't transformed) */
+a.footnote-ref { text-decoration: none; }
+a.footnote-ref sup { font-size: 0.7em; line-height: 0; padding: 0 0.1em; }
+section.footnotes {
+  margin-top: 4rem; padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem; line-height: 1.5;
+}
+section.footnotes hr { display: none; }
+section.footnotes ol { padding-left: 1.2em; }
+section.footnotes li + li { margin-top: 0.4rem; }
+section.footnotes p { text-align: left; }
+a.footnote-back { text-decoration: none; margin-left: 0.3em; }
+
+/* Inline callout numeral or open-diamond mark */
+.sidenote-wrap {
+  display: inline;
+}
+.sidenote-ref {
+  display: inline;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0 0.08em;
+  font: inherit;
+  font-style: normal;
+  color: var(--indigo);
+  cursor: pointer;
+  line-height: 0;
+  vertical-align: baseline;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.sidenote-ref sup {
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+  font-variant-numeric: lining-nums;
+}
+.sidenote-ref.mn-ref sup {
+  font-size: 0.62em;
+  margin-left: 0.06em;
+}
+.sidenote-ref:hover,
+.sidenote-ref.is-highlighted,
+.sidenote-ref.is-active {
+  background: rgba(34, 57, 140, 0.09);
+}
+.sidenote-ref:focus-visible {
+  outline: 1.5px solid var(--mid);
+  outline-offset: 2px;
+}
+
+.sidenote-num,
+.mn-mark {
+  color: var(--indigo);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  margin-right: 0.35em;
+}
+.mn-mark {
+  font-size: 0.85em;
+}
+.sn-para {
+  display: block;
+  height: 0.55em;
+}
+
+/* Narrow / mobile (< 1180px): numbered sidenotes toggle inline; block marginnotes stay in-flow */
+.sidenote {
+  display: none;
+}
+.sidenote.is-open,
+aside.marginnote {
+  display: block;
+  margin: 1rem 0 1.25rem;
+  padding: 0.78rem 1.05rem;
+  border-left: 2px solid var(--rule);
+  background: #F7F8FC;
+  color: #4b5160;
+  font-size: 0.83rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.52;
+  text-align: left;
+  hyphens: auto;
+}
+aside.marginnote p {
+  text-align: left;
+  hyphens: auto;
+}
+aside.marginnote p + p {
+  margin-top: 0.65em;
+}
+
+/* Wide desktop (>= 1180px): Tufte-style right margin column beside centered 34rem measure */
+@media (min-width: 1180px) {
+  .sidenote,
+  .sidenote.is-open,
+  aside.marginnote {
+    display: block;
+    position: absolute;
+    left: calc(100% + 0.75rem);
+    width: min(13.8rem, calc((100vw - var(--measure)) / 2 - 1.8rem));
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+    background: none;
+    color: #545a68;
+    font-size: 0.77rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    hyphens: auto;
+    transition: color 0.2s ease;
+  }
+  .sidenote a,
+  aside.marginnote a {
+    text-decoration-thickness: 0.05em;
+  }
+  .sidenote:hover,
+  .sidenote.is-highlighted,
+  aside.marginnote:hover {
+    color: var(--ink);
+  }
+  /* Preserve normal paragraph spacing when a desktop-floated block marginnote sits between <p> tags */
+  aside.marginnote + p {
+    margin-top: 1.6em;
+  }
+}
+
+/* ---------- interactive class landscape (landscape.js) ---------- */
+.landscape, .landscape2, .problemweb {
+  --u: calc(max(min(100vw - 2.5rem, 64rem), 600px) / 660);
+}
+.landscape-row { display: flex; justify-content: center; align-items: center; }
+.landscape-svg { width: calc(326 * var(--u)); flex: none; display: block; }
+.landscape-svg.l2-svg { width: calc(356 * var(--u)); }
+.landscape-svg .l2-region { font-size: 8px; fill: #1D3077; }
+.landscape-svg text { font-family: "Libertinus Serif", serif; fill: var(--ink); }
+.landscape-svg .ls-head { font-family: "Cinzel Decorative", serif; font-size: 10px; }
+.landscape-svg .ls-cls { font-family: "Libertinus Math", "Libertinus Serif", serif; fill: #1D3077;
+  transition: opacity .5s; }
+.landscape-svg .ls-ptxt { font-size: 8px; font-style: italic; transition: opacity .5s; }
+.landscape-svg .ls-note { font-size: 6.4px; font-style: italic; fill: var(--muted); }
+.ls-shade { opacity: 0; transition: opacity .6s ease; }
+.ls-shade.on { opacity: 1; }
+.ls-edge { transition: opacity .6s; }
+.ls-edge.merged, .ls-cls.merged { opacity: .25; }
+.ls-dia { transition: fill .6s, opacity .5s; }
+.ls-ptxt.fallen, .ls-dia.fallen { opacity: .45; }
+.ls-strike { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s ease .15s; }
+.ls-strike.on { stroke-dashoffset: 0; }
+
+.landscape-panel { width: calc(200 * var(--u)); flex: none; margin-left: calc(22 * var(--u));
+  font-size: calc(8 * var(--u)); }
+.ls-lead { margin: 0 0 .9em; font-style: italic; color: var(--muted); font-size: .8em; text-align: left; }
+.ls-switch {
+  display: block; width: 100%; margin: 0 0 .6em; padding: .45em .6em; border: 0; border-radius: 3px;
+  background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  transition: background .3s;
+}
+.ls-switch:hover { background: #F5F6FA; }
+.ls-switch[aria-pressed="true"] { background: #E1E5F2; }
+.ls-switch.implied { background: #F0F2F8; }
+.ls-switch:focus-visible { outline: 1.5px solid var(--indigo); outline-offset: 1px; }
+.ls-switch[aria-disabled="true"] { cursor: default; }
+.ls-cond { display: block; font-family: "Libertinus Math", "Libertinus Serif", serif; font-size: 1.12em; }
+.sb-cond { display: block; }
+.ls-eff { display: block; font-style: italic; color: #555; font-size: .95em; margin-top: .15em; }
+.ls-switch.implied .ls-cond, .ls-switch.implied .ls-eff, .ls-switch.implied .sb-cond { opacity: .55; }
+.ls-standing { margin: 1.2em 0 0; padding-top: .7em; border-top: 1px solid var(--rule);
+  font-size: .95em; line-height: 1.45; text-align: left; min-height: 3em; }
+.ls-standing .ls-dm { font-size: .75em; }
+.ls-standing .ls-muted { color: var(--muted); font-style: italic; }
+
+/* ---------- interactive switchboard (switches.js) ---------- */
+.switchboard {
+  container-type: inline-size;
+  --u: calc(max(100cqw, 600px) / 660);
+  display: flex; justify-content: center; align-items: flex-start;
+}
+.sb-panel { width: calc(215 * var(--u)); flex: none; font-size: calc(8 * var(--u)); }
+.sb-cond { font-size: 1.05em; line-height: 1.3; }
+.sb-board { width: calc(420 * var(--u)); flex: none; margin-left: calc(22 * var(--u));
+  font-size: calc(8 * var(--u)); }
+.sb-title { font-family: "Cinzel Decorative", serif; font-size: 1.25em; text-align: center; margin: 0 0 1.4em; }
+.sb-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 1.1em;
+  border-top: 1px solid var(--rule); padding-top: .9em; }
+.sb-head { font-style: italic; font-size: .9em; margin: 0 0 .9em; text-align: left; line-height: 1.25; min-height: 2.5em; }
+.sb-item { display: grid; grid-template-columns: .9em 1fr; margin: 0 0 .85em; line-height: 1.25; transition: opacity .5s; }
+.sb-dm { font-size: .72em; line-height: 1.75; transition: color .6s; }
+.sb-name { color: var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 58% / 0% 1.4px;
+  transition: background-size .5s ease; justify-self: start; }
+.sb-prob, .sb-note { grid-column: 2; font-style: italic; color: var(--muted); font-size: .85em; }
+.sb-note { color: #22398C; }
+.sb-item.fallen { opacity: .45; }
+.sb-item.fallen .sb-name { background-size: 100% 1px; }
+.sb-key { font-style: italic; color: var(--muted); font-size: .8em; text-align: left; margin: .6em 0 0;
+  border-top: 1px solid var(--rule); padding-top: .7em; }
+.sb-key span:first-child { font-style: normal; font-size: .8em; }
+.sb-keysep { display: inline-block; width: 2em; }
+.sb-keystrike { text-decoration: line-through; }
+
+/* legend beneath the switches (landscape2.js) */
+.ls-legend { display: grid; grid-template-columns: 1.4em 1fr; row-gap: .45em; align-items: center;
+  margin-top: 1.4em; padding: .9em .3em 0; border-top: 1px solid var(--rule);
+  font-style: italic; font-size: .8em; color: var(--muted); }
+.ls-sw { width: 1.15em; height: .8em; border: .5px solid #6474AF; }
+.ls-ln { width: 1.15em; height: 1.5px; }
+
+.landscape2 .landscape-row { align-items: flex-start; }
+.landscape2 .landscape-panel { padding-top: calc(26 * var(--u)); }
+.landscape-panel figcaption { max-width: none; margin: 1.8em 0 0; padding: 0 .3em; }
+
+/* ---------- problem web (problems.js) ---------- */
+.pw-svg { width: calc(438 * var(--u)); flex: none; display: block; }
+.pw-svg text { font-family: "Libertinus Serif", serif; fill: var(--ink); }
+.pw-svg .pw-head { font-family: "Cinzel Decorative", serif; font-size: 10px; }
+.pw-svg .pw-txt { font-size: 8px; }
+.pw-svg .pw-note { font-size: 6.4px; font-style: italic; fill: var(--muted); }
+.pw-node rect { transition: fill .6s, stroke .6s; }
+.pw-node { transition: opacity .5s; }
+.pw-node.fallen { opacity: .45; }
+.pw-knob { opacity: 0; transition: opacity .4s; }
+.pw-knob.on { opacity: 1; }
+.pw-edge { transition: stroke .6s; }
+.pw-edge.hot { stroke: #B0392B; }
+.pw-panel { width: calc(190 * var(--u)); flex: none; margin-left: calc(18 * var(--u));
+  font-size: calc(8 * var(--u)); }
+
+/* ---------- consequences strip (strip.js), under each interactive figure ---------- */
+.strip { width: calc(620 * var(--u)); margin: calc(18 * var(--u)) auto 0; font-size: calc(8 * var(--u));
+  border-top: 1px solid var(--rule); padding-top: .8em; }
+.strip-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 1.2em; }
+.strip-head { font-style: italic; font-size: .9em; margin: 0 0 .6em; text-align: left; }
+.strip-item { display: grid; grid-template-columns: .9em 1fr; margin: 0 0 .35em; line-height: 1.3;
+  transition: opacity .5s; }
+.strip-dm { font-size: .72em; line-height: 1.8; transition: color .6s; }
+.strip-name { justify-self: start;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 58% / 0% 1.4px;
+  transition: background-size .5s ease; }
+.strip-item.fallen { opacity: .45; }
+.strip-item.fallen .strip-name, .strip-item.qfallen .strip-name { background-size: 100% 1.4px; }
+.strip-item.qfallen .strip-name { background-image: linear-gradient(#B0392B, #B0392B); }
+.strip-key-q { text-decoration-color: #B0392B; }
+.strip-note { grid-column: 2; font-style: italic; color: #22398C; font-size: .82em; }
+.strip-key { font-style: italic; color: var(--muted); font-size: .8em; text-align: left; margin: .5em 0 0; }
+.strip-sep { display: inline-block; width: 2em; }
+
+@media print {
+  html { font-size: 11pt; }
+  .essay-nav, .essay-footer { display: none; }
+  article { padding: 0; max-width: none; }
+  figure { width: 100%; left: 0; transform: none; break-inside: avoid; }
+  figure img[style*="--w"]:not(.textwidth) { min-width: 0; }
+  .sidenote,
+  aside.marginnote {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    margin: 0.6rem 0 0.8rem 1rem !important;
+    padding: 0.4rem 0.75rem !important;
+    border-left: 1.5pt solid var(--rule) !important;
+    background: none !important;
+    font-size: 9pt !important;
+  }
+}
