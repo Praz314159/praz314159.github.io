@@ -1,0 +1,139 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+% ---------------------------------------------------------------
+% Past-year Major Depressive Episode (MDE) by age group and sex, 2005–2017.
+% Data: SAMHSA NSDUH public-use files as plotted in Twenge et al. (2019).
+% House visual system: Libertinus, Cinzel Decorative, crimson, ochre, indigo, slate.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{qv}{HTML}{B0392B}
+\definecolor{ochre}{HTML}{B86426}
+\definecolor{slate}{HTML}{68738E}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{grid}{HTML}{DCDFE8}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sub/.style={font=\scriptsize\itshape, text=ink!62},
+  lbl/.style={font=\scriptsize, anchor=west},
+  axlbl/.style={font=\scriptsize, text=ink!70},
+}
+\newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.2)$)--($(#2)+(1.6,0)$)--($(#2)+(0,-2.2)$)--($(#2)+(-1.6,0)$)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+% Plot area: x in [38, 302] (12 steps of 22pt -> 2005..2017), y in [34, 194] (0..20% -> 8pt per 1%)
+\def\ox{38}
+\def\oy{34}
+\def\dx{22}
+\def\dy{8}
+
+% Title & subtitle
+\node[head, anchor=base] at (188,222) {Major Depressive Episode by Age \&\kern1.8pt Sex};
+\node[sub, anchor=base] at (188,208) {past-year prevalence (\%), U.S.\ NSDUH, 2005--2017};
+
+% Horizontal hairline gridlines & y-axis labels (0 to 20 by 4, with faint 2-step intermediate lines)
+\foreach \v in {0,4,8,12,16,20} {
+  \pgfmathsetmacro{\py}{\oy + \v*\dy}
+  \ifnum\v=0
+    \draw[ink!45, line width=0.55pt] (\ox,\py) -- ({\ox + 12*\dx},\py);
+  \else
+    \draw[grid, line width=0.45pt] (\ox,\py) -- ({\ox + 12*\dx},\py);
+  \fi
+  \node[axlbl, anchor=east] at (\ox-6,\py) {\v\%};
+}
+
+% Subtle vertical inflection guide at 2012 (index 7)
+\pgfmathsetmacro{\xinf}{\ox + 7*\dx}
+\draw[ink!24, line width=0.45pt, dash pattern=on 2pt off 2pt] (\xinf,\oy) -- (\xinf,{\oy + 20*\dy});
+\node[sub, anchor=south] at (\xinf,{\oy + 20*\dy + 3}) {2012};
+
+% X-axis ticks & labels
+\foreach \yr in {2005,2007,2009,2011,2013,2015,2017} {
+  \pgfmathsetmacro{\px}{\ox + (\yr - 2005)*\dx}
+  \draw[ink!40, line width=0.45pt] (\px,\oy) -- (\px,\oy-3);
+  \node[axlbl, anchor=north] at (\px,\oy-6) {\yr};
+}
+\foreach \yr in {2006,2008,2010,2012,2014,2016} {
+  \pgfmathsetmacro{\px}{\ox + (\yr - 2005)*\dx}
+  \draw[ink!25, line width=0.35pt] (\px,\oy) -- (\px,\oy-2);
+}
+
+% ---- Series 4: Teen boys (12–17, 2005–2017) ----
+\draw[slate, line width=1.0pt, line join=round]
+  ({\ox+0*\dx},{\oy+4.44*\dy}) --
+  ({\ox+1*\dx},{\oy+4.22*\dy}) --
+  ({\ox+2*\dx},{\oy+4.55*\dy}) --
+  ({\ox+3*\dx},{\oy+4.38*\dy}) --
+  ({\ox+4*\dx},{\oy+4.96*\dy}) --
+  ({\ox+5*\dx},{\oy+4.22*\dy}) --
+  ({\ox+6*\dx},{\oy+4.65*\dy}) --
+  ({\ox+7*\dx},{\oy+4.57*\dy}) --
+  ({\ox+8*\dx},{\oy+5.24*\dy}) --
+  ({\ox+9*\dx},{\oy+5.64*\dy}) --
+  ({\ox+10*\dx},{\oy+5.96*\dy}) --
+  ({\ox+11*\dx},{\oy+6.53*\dy}) --
+  ({\ox+12*\dx},{\oy+6.81*\dy});
+\dmd{slate}{{\ox+12*\dx},{\oy+6.81*\dy}}
+\node[lbl, text=slate!90!black] at ({\ox+12*\dx+6},{\oy+6.81*\dy}) {Teen boys};
+
+% ---- Series 3: Young adult men (18–25, 2009–2017) ----
+\draw[thc, line width=1.05pt, line join=round]
+  ({\ox+4*\dx},{\oy+5.50*\dy}) --
+  ({\ox+5*\dx},{\oy+5.18*\dy}) --
+  ({\ox+6*\dx},{\oy+5.60*\dy}) --
+  ({\ox+7*\dx},{\oy+6.07*\dy}) --
+  ({\ox+8*\dx},{\oy+5.99*\dy}) --
+  ({\ox+9*\dx},{\oy+7.39*\dy}) --
+  ({\ox+10*\dx},{\oy+7.41*\dy}) --
+  ({\ox+11*\dx},{\oy+8.20*\dy}) --
+  ({\ox+12*\dx},{\oy+9.36*\dy});
+\dmd{thc}{{\ox+12*\dx},{\oy+9.36*\dy}}
+\node[lbl, text=thc] at ({\ox+12*\dx+6},{\oy+9.36*\dy}) {Young men};
+
+% ---- Series 2: Young adult women (18–25, 2009–2017) ----
+\draw[ochre, line width=1.15pt, line join=round]
+  ({\ox+4*\dx},{\oy+10.62*\dy}) --
+  ({\ox+5*\dx},{\oy+11.76*\dy}) --
+  ({\ox+6*\dx},{\oy+10.89*\dy}) --
+  ({\ox+7*\dx},{\oy+11.87*\dy}) --
+  ({\ox+8*\dx},{\oy+11.89*\dy}) --
+  ({\ox+9*\dx},{\oy+11.81*\dy}) --
+  ({\ox+10*\dx},{\oy+13.08*\dy}) --
+  ({\ox+11*\dx},{\oy+13.71*\dy}) --
+  ({\ox+12*\dx},{\oy+16.82*\dy});
+\dmd{ochre}{{\ox+12*\dx},{\oy+16.82*\dy}}
+\node[lbl, text=ochre] at ({\ox+12*\dx+6},{\oy+16.82*\dy}) {\textbf{Young women}};
+
+% ---- Series 1: Teen girls (12–17, 2005–2017) ----
+\draw[qv, line width=1.3pt, line join=round]
+  ({\ox+0*\dx},{\oy+13.13*\dy}) --
+  ({\ox+1*\dx},{\oy+11.93*\dy}) --
+  ({\ox+2*\dx},{\oy+12.06*\dy}) --
+  ({\ox+3*\dx},{\oy+12.71*\dy}) --
+  ({\ox+4*\dx},{\oy+11.43*\dy}) --
+  ({\ox+5*\dx},{\oy+12.12*\dy}) --
+  ({\ox+6*\dx},{\oy+12.17*\dy}) --
+  ({\ox+7*\dx},{\oy+14.22*\dy}) --
+  ({\ox+8*\dx},{\oy+16.08*\dy}) --
+  ({\ox+9*\dx},{\oy+17.31*\dy}) --
+  ({\ox+10*\dx},{\oy+19.61*\dy}) --
+  ({\ox+11*\dx},{\oy+19.51*\dy}) --
+  ({\ox+12*\dx},{\oy+19.84*\dy});
+\dmd{qv}{{\ox+12*\dx},{\oy+19.84*\dy}}
+\node[lbl, text=qv] at ({\ox+12*\dx+6},{\oy+19.84*\dy}) {\textbf{Teen girls}};
+
+% Subtle footnote
+\node[font=\fontsize{6.2}{7.5}\selectfont\itshape, text=ink!52, anchor=west] at (\ox,10)
+  {Teens: ages 12--17; young adults: ages 18--25 (from 2009). Source: SAMHSA NSDUH, via Twenge et al.\ (2019).};
+
+\end{tikzpicture}
+\end{document}

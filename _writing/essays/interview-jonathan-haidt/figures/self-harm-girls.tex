@@ -1,0 +1,129 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+% ---------------------------------------------------------------
+% Emergency department visits for non-fatal self-harm: Girls (2001–2015).
+% Observed annual rates per 100,000 and Joinpoint trendlines.
+% Source: Mercado, Holland, Leemis, Stone, & Wang (2017), JAMA.
+% House visual system: Libertinus, Cinzel Decorative, indigo, ochre/orange, crimson.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{ochre}{HTML}{C96D24}
+\definecolor{qv}{HTML}{B0392B}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{grid}{HTML}{DCDFE8}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sub/.style={font=\scriptsize\itshape, text=ink!62},
+  lbl/.style={font=\scriptsize, anchor=west},
+  axlbl/.style={font=\scriptsize, text=ink!70},
+}
+\newcommand{\pt}[2]{\fill[#1] (#2) circle (1.45pt);}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+% Plot area: x in [38, 290] (14 steps of 18pt -> 2001..2015), y in [34, 195] (0..700 -> 0.23pt per unit)
+\def\ox{38}
+\def\oy{34}
+\def\dx{18}
+\def\dy{0.23}
+
+% Title & subtitle
+\node[head, anchor=base] at (186,223) {Non-Fatal Self-Harm Admissions: Girls};
+\node[sub, anchor=base] at (186,209) {ED visits per 100,000 population, U.S.\ NEISS-AIP, 2001--2015};
+
+% Horizontal hairline gridlines & y-axis labels (0 to 700 by 100)
+\foreach \v in {0,100,200,300,400,500,600,700} {
+  \pgfmathsetmacro{\py}{\oy + \v*\dy}
+  \ifnum\v=0
+    \draw[ink!45, line width=0.55pt] (\ox,\py) -- ({\ox + 14*\dx},\py);
+  \else
+    \draw[grid, line width=0.45pt] (\ox,\py) -- ({\ox + 14*\dx},\py);
+  \fi
+  \node[axlbl, anchor=east] at (\ox-6,\py) {\v};
+}
+
+% Subtle vertical inflection guide at 2009 (index 8)
+\pgfmathsetmacro{\xinf}{\ox + 8*\dx}
+\draw[ink!24, line width=0.45pt, dash pattern=on 2pt off 2pt] (\xinf,\oy) -- (\xinf,{\oy + 700*\dy});
+\node[sub, anchor=south] at (\xinf,{\oy + 700*\dy + 3}) {2009};
+
+% X-axis ticks & labels (odd years)
+\foreach \yr in {2001,2003,2005,2007,2009,2011,2013,2015} {
+  \pgfmathsetmacro{\px}{\ox + (\yr - 2001)*\dx}
+  \draw[ink!40, line width=0.45pt] (\px,\oy) -- (\px,\oy-3);
+  \node[axlbl, anchor=north] at (\px,\oy-6) {\yr};
+}
+\foreach \yr in {2002,2004,2006,2008,2010,2012,2014} {
+  \pgfmathsetmacro{\px}{\ox + (\yr - 2001)*\dx}
+  \draw[ink!25, line width=0.35pt] (\px,\oy) -- (\px,\oy-2);
+}
+
+% ---- Series 2: Ages 20–24 (Orange line — explicitly named by Haidt!) ----
+\draw[ochre!42, line width=0.55pt, line join=round]
+  ({\ox+0*\dx},{\oy+228.8*\dy}) -- ({\ox+1*\dx},{\oy+275.7*\dy}) -- ({\ox+2*\dx},{\oy+295.0*\dy}) --
+  ({\ox+3*\dx},{\oy+333.0*\dy}) -- ({\ox+4*\dx},{\oy+266.1*\dy}) -- ({\ox+5*\dx},{\oy+303.7*\dy}) --
+  ({\ox+6*\dx},{\oy+329.6*\dy}) -- ({\ox+7*\dx},{\oy+310.4*\dy}) -- ({\ox+8*\dx},{\oy+293.1*\dy}) --
+  ({\ox+9*\dx},{\oy+323.3*\dy}) -- ({\ox+10*\dx},{\oy+371.6*\dy}) -- ({\ox+11*\dx},{\oy+365.3*\dy}) --
+  ({\ox+12*\dx},{\oy+327.5*\dy}) -- ({\ox+13*\dx},{\oy+329.2*\dy}) -- ({\ox+14*\dx},{\oy+347.6*\dy});
+\foreach \i/\v in {0/228.8,1/275.7,2/295.0,3/333.0,4/266.1,5/303.7,6/329.6,7/310.4,8/293.1,9/323.3,10/371.6,11/365.3,12/327.5,13/329.2,14/347.6} {
+  \pt{ochre!85}{{\ox+\i*\dx},{\oy+\v*\dy}}
+}
+% Joinpoint trendline (2001–2015, +2.0%/yr)
+\draw[ochre, line width=1.15pt]
+  ({\ox+0*\dx},{\oy+270*\dy}) -- ({\ox+14*\dx},{\oy+357*\dy});
+
+% ---- Series 3: Ages 10–14 (Crimson — +189% surge since 2009) ----
+\draw[qv!42, line width=0.55pt, line join=round]
+  ({\ox+0*\dx},{\oy+120.3*\dy}) -- ({\ox+1*\dx},{\oy+125.4*\dy}) -- ({\ox+2*\dx},{\oy+147.5*\dy}) --
+  ({\ox+3*\dx},{\oy+161.2*\dy}) -- ({\ox+4*\dx},{\oy+129.6*\dy}) -- ({\ox+5*\dx},{\oy+147.7*\dy}) --
+  ({\ox+6*\dx},{\oy+152.9*\dy}) -- ({\ox+7*\dx},{\oy+123.1*\dy}) -- ({\ox+8*\dx},{\oy+109.8*\dy}) --
+  ({\ox+9*\dx},{\oy+153.6*\dy}) -- ({\ox+10*\dx},{\oy+181.4*\dy}) -- ({\ox+11*\dx},{\oy+201.8*\dy}) --
+  ({\ox+12*\dx},{\oy+278.6*\dy}) -- ({\ox+13*\dx},{\oy+312.8*\dy}) -- ({\ox+14*\dx},{\oy+317.7*\dy});
+\foreach \i/\v in {0/120.3,1/125.4,2/147.5,3/161.2,4/129.6,5/147.7,6/152.9,7/123.1,8/109.8,9/153.6,10/181.4,11/201.8,12/278.6,13/312.8,14/317.7} {
+  \pt{qv!85}{{\ox+\i*\dx},{\oy+\v*\dy}}
+}
+% Joinpoint trendline (2001–2004–2009 flat/slight dip, 2009–2015 +18.8%/yr)
+\draw[qv, line width=1.3pt, line join=round]
+  ({\ox+0*\dx},{\oy+120*\dy}) -- ({\ox+3*\dx},{\oy+148*\dy}) -- ({\ox+8*\dx},{\oy+126*\dy}) -- ({\ox+14*\dx},{\oy+348*\dy});
+
+% ---- Series 1: Ages 15–19 (House indigo — +62% since 2009) ----
+\draw[thc!42, line width=0.55pt, line join=round]
+  ({\ox+0*\dx},{\oy+390.2*\dy}) -- ({\ox+1*\dx},{\oy+352.3*\dy}) -- ({\ox+2*\dx},{\oy+441.4*\dy}) --
+  ({\ox+3*\dx},{\oy+509.5*\dy}) -- ({\ox+4*\dx},{\oy+436.5*\dy}) -- ({\ox+5*\dx},{\oy+434.6*\dy}) --
+  ({\ox+6*\dx},{\oy+424.3*\dy}) -- ({\ox+7*\dx},{\oy+404.1*\dy}) -- ({\ox+8*\dx},{\oy+387.4*\dy}) --
+  ({\ox+9*\dx},{\oy+455.5*\dy}) -- ({\ox+10*\dx},{\oy+527.4*\dy}) -- ({\ox+11*\dx},{\oy+544.7*\dy}) --
+  ({\ox+12*\dx},{\oy+565.3*\dy}) -- ({\ox+13*\dx},{\oy+584.4*\dy}) -- ({\ox+14*\dx},{\oy+632.1*\dy});
+\foreach \i/\v in {0/390.2,1/352.3,2/441.4,3/509.5,4/436.5,5/434.6,6/424.3,7/404.1,8/387.4,9/455.5,10/527.4,11/544.7,12/565.3,13/584.4,14/632.1} {
+  \pt{thc!85}{{\ox+\i*\dx},{\oy+\v*\dy}}
+}
+% Joinpoint trendline (2001–2004 rise, 2004–2008 dip, 2008–2015 +7.2%/yr)
+\draw[thc, line width=1.25pt, line join=round]
+  ({\ox+0*\dx},{\oy+352*\dy}) -- ({\ox+3*\dx},{\oy+481*\dy}) -- ({\ox+7*\dx},{\oy+400*\dy}) -- ({\ox+14*\dx},{\oy+646*\dy});
+
+% ---- Direct end-of-line labels cleanly staggered ----
+\node[lbl, text=thc, align=left] at ({\ox+14*\dx+7},{\oy+635*\dy})
+  {\textbf{Ages 15--19}\\[-0.5pt]{\scriptsize\itshape +62\% since 2009}};
+
+\draw[ochre!55, line width=0.4pt] ({\ox+14*\dx+3},{\oy+357*\dy}) -- ({\ox+14*\dx+7},{\oy+388*\dy});
+\node[lbl, text=ochre, align=left] at ({\ox+14*\dx+8.5},{\oy+392*\dy})
+  {\textbf{Ages 20--24}\\[-0.5pt]{\scriptsize\itshape +17\% since 2009}};
+
+\draw[qv!55, line width=0.4pt] ({\ox+14*\dx+3},{\oy+318*\dy}) -- ({\ox+14*\dx+7},{\oy+282*\dy});
+\node[lbl, text=qv, align=left] at ({\ox+14*\dx+8.5},{\oy+278*\dy})
+  {\textbf{Ages 10--14}\\[-0.5pt]{\scriptsize\itshape +189\% since 2009}};
+
+% Footnote
+\node[font=\fontsize{6.1}{7.4}\selectfont\itshape, text=ink!52, anchor=west] at (\ox,10)
+  {Points show annual rates; bold lines show Joinpoint trends (95\% CI whiskers omitted). Source: Mercado et al.\ (2017), JAMA.};
+
+\end{tikzpicture}
+\end{document}

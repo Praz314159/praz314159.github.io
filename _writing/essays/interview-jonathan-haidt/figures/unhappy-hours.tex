@@ -1,0 +1,145 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+% ---------------------------------------------------------------
+% "Unhappy hours": % of users happy with time spent on each app
+% vs. daily minutes spent by happy, all, and sad users.
+% Data: Moment app survey (April–May 2018), adapted from The Economist.
+% (Drops The Economist's stray duplicate Snapchat marker on the LinkedIn row.)
+% House visual system: Libertinus, Cinzel Decorative, indigo, ochre, crimson.
+% Coordinates in pt.
+% ---------------------------------------------------------------
+
+\definecolor{thc}{HTML}{22398C}
+\definecolor{ochre}{HTML}{C96D24}
+\definecolor{qv}{HTML}{B0392B}
+\definecolor{ink}{HTML}{2A2A2A}
+\definecolor{grid}{HTML}{DCDFE8}
+\definecolor{band}{HTML}{F5F6FA}
+
+\tikzset{
+  every node/.style={font=\footnotesize, inner sep=0pt, text=ink},
+  head/.style={font=\normalsize\fontfamily{CinzelDecorative-LF}\selectfont, anchor=base, text=ink},
+  sub/.style={font=\scriptsize\itshape, text=ink!62},
+  colhead/.style={font=\scriptsize\scshape, text=thc!88!black},
+  axlbl/.style={font=\scriptsize, text=ink!70},
+  applbl/.style={font=\scriptsize, anchor=east, text=ink},
+  pctlbl/.style={font=\scriptsize, anchor=west, text=ink!78},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt]
+
+% Layout coordinates (total width ~384pt, height ~290pt)
+% Column 1 (App labels): right-aligned at x = 58
+% Column 2 (% happy bar): x in [64, 134] (0..100% -> 0.70pt per %)
+% Column 3 (Minutes dumbbell): x in [168, 371] (0..70 min -> 2.90pt per min)
+\def\xapp{58}
+\def\xbar{64}
+\def\barscale{0.68}
+\def\xmin{168}
+\def\minscale{2.90}
+\def\ytop{226}
+\def\rh{12.6}
+
+% Title & subtitle
+\node[head, anchor=base] at (190,274) {Unhappy Hours};
+\node[sub, anchor=base] at (190,261) {Moment app users, April--May 2018; adapted from \upshape\itshape The Economist};
+
+% Column headers
+\node[colhead, anchor=south west] at (\xbar,{\ytop + 18}) {\% happy with time};
+\node[colhead, anchor=south west] at (\xmin,{\ytop + 18}) {Daily minutes spent on app};
+
+% Legend cleanly aligned right of the minutes header
+\fill[thc] (266,{\ytop + 21}) circle (2.0pt);
+\node[font=\fontsize{6.4}{7.5}\selectfont, text=ink!75, anchor=west] at (270,{\ytop + 21}) {Happy};
+\draw[ochre, line width=1.15pt] (298,{\ytop + 18.2}) -- (298,{\ytop + 23.8});
+\node[font=\fontsize{6.4}{7.5}\selectfont, text=ink!75, anchor=west] at (302,{\ytop + 21}) {All};
+\fill[qv] (318,{\ytop + 21}) circle (2.0pt);
+\node[font=\fontsize{6.4}{7.5}\selectfont, text=ink!75, anchor=west] at (322,{\ytop + 21}) {Sad};
+
+% Bottom y coordinate of the 16 rows
+\pgfmathsetmacro{\ybot}{\ytop - 15*\rh - 0.5*\rh}
+\pgfmathsetmacro{\ygridtop}{\ytop + 0.5*\rh}
+
+% Alternating whisper-soft row bands across full width
+\foreach \idx in {0,2,4,6,8,10,12,14} {
+  \pgfmathsetmacro{\yc}{\ytop - \idx*\rh}
+  \fill[band] (4,{\yc - 0.5*\rh}) rectangle ({\xmin + 70*\minscale + 6},{\yc + 0.5*\rh});
+}
+
+% Vertical gridlines & minute axis labels at top (0 to 70 by 10)
+\foreach \m in {0,10,20,30,40,50,60,70} {
+  \pgfmathsetmacro{\px}{\xmin + \m*\minscale}
+  \ifnum\m=0
+    \draw[ink!45, line width=0.55pt] (\px,\ybot) -- (\px,\ygridtop);
+  \else
+    \ifnum\m=60
+      \draw[ink!28, line width=0.5pt, dash pattern=on 2pt off 1.8pt] (\px,\ybot) -- (\px,\ygridtop);
+    \else
+      \draw[grid, line width=0.45pt] (\px,\ybot) -- (\px,\ygridtop);
+    \fi
+  \fi
+  \node[axlbl, anchor=south] at (\px,{\ygridtop + 3}) {\m};
+}
+\node[font=\fontsize{6.0}{7}\selectfont\itshape, text=ink!52, anchor=west] at ({\xmin + 60*\minscale + 3},{\ytop - 1*\rh}) {1 hr};
+
+% Baseline for % happy bars
+\draw[ink!35, line width=0.45pt] (\xbar,\ybot) -- (\xbar,\ygridtop);
+
+% Subtle top/bottom framing hairlines
+\draw[ink!30, line width=0.45pt] (4,\ygridtop) -- ({\xmin + 70*\minscale + 6},\ygridtop);
+\draw[ink!30, line width=0.45pt] (4,\ybot) -- ({\xmin + 70*\minscale + 6},\ybot);
+
+% ---- 16 App rows: idx / name / pct / happy_min / all_min / sad_min ----
+\foreach \idx/\name/\pct/\hm/\am/\sm in {
+  0/Instagram/37/34.6/49.8/58.7,
+  1/Tinder/40/9.3/13.6/17.3,
+  2/Facebook/41/20.0/34.5/44.6,
+  3/Reddit/43/30.1/52.8/69.5,
+  4/Snapchat/57/32.4/40.0/50.1,
+  5/YouTube/57/34.9/49.8/68.8,
+  6/Twitter/59/20.6/33.8/52.8,
+  7/Pinterest/64/11.3/16.6/26.0,
+  8/Tumblr/66/15.1/18.3/24.0,
+  9/WhatsApp/69/24.8/34.5/56.4,
+  10/LinkedIn/70/5.5/9.4/18.0,
+  11/Messenger/80/16.2/22.7/47.5,
+  12/Messages/83/18.9/22.7/38.5,
+  13/Phone/84/19.4/22.7/37.8,
+  14/Mail/89/7.8/8.8/15.2,
+  15/FaceTime/91/23.2/22.9/22.1
+} {
+  \pgfmathsetmacro{\yc}{\ytop - \idx*\rh}
+  % App name
+  \node[applbl] at (\xapp,\yc) {\name};
+  % % happy horizontal bar + exact label
+  \pgfmathsetmacro{\bw}{\pct*\barscale}
+  \fill[thc!72] (\xbar,{\yc - 3.3}) rectangle ({\xbar + \bw},{\yc + 3.3});
+  \node[pctlbl] at ({\xbar + \bw + 3.5},\yc) {\pct\%};
+
+  % Dumbbell span (Happy -- Sad)
+  \pgfmathsetmacro{\xh}{\xmin + \hm*\minscale}
+  \pgfmathsetmacro{\xa}{\xmin + \am*\minscale}
+  \pgfmathsetmacro{\xs}{\xmin + \sm*\minscale}
+  \draw[ink!38, line width=0.85pt] (\xh,\yc) -- (\xs,\yc);
+
+  % All users ochre tick
+  \draw[ochre, line width=1.15pt] (\xa,{\yc - 3.5}) -- (\xa,{\yc + 3.5});
+
+  % Sad & Happy dots (thin white halo keeps FaceTime's close dots legible)
+  \fill[white] (\xs,\yc) circle (2.5pt);
+  \fill[qv] (\xs,\yc) circle (2.0pt);
+  \fill[white] (\xh,\yc) circle (2.5pt);
+  \fill[thc] (\xh,\yc) circle (2.0pt);
+}
+
+% Footnote
+\node[font=\fontsize{6.1}{7.4}\selectfont\itshape, text=ink!52, anchor=west] at (4,{\ybot - 11})
+  {Source: Moment (time-tracking app), April--May 2018, adapted from The Economist.};
+
+\end{tikzpicture}
+\end{document}
