@@ -7,11 +7,11 @@ section: essays
 publication: "The Believer"
 original_url: "https://www.thebeliever.net/logger/ars-poetica-poeticizing-mizrahi-inequality-in-israelby-prashanth-ramakrishna/"
 description: "On Adi Keissar, the Ars Poetica collective, and dissident Mizrahi poetry in Tel Aviv."
-thumbnail: "/assets/writing/ars-poetica-mizrahi-inequality/ars-poetica-vignette.png"
+thumbnail: "/assets/writing/ars-poetica-mizrahi-inequality/ars-poetica-vignette-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/ars-poetica-vignette.png" class="vignette" alt="Line-art illustration of a vintage stage microphone entwined with pomegranate and olive branches and scattered verse pages" />
+<img src="media/ars-poetica-vignette.webp" class="vignette" alt="Line-art illustration of a vintage stage microphone entwined with pomegranate and olive branches and scattered verse pages" />
 </figure>
 
 In 1970, Angela Davis made an unintentionally momentous visit to Jerusalem. Davis, then a young, charismatic, "Black is Beautiful" leader of the Communist Party USA and close friend to the Black Panthers, found her way to the impoverished neighborhood of Mursara, which marks the tempestuous border of Jerusalem's East-West partition. There she met Saadia Marciano, a 20-year-old Jewish-Moroccan activist frustrated by the discrimination in Israel, ruled by the European Ashkenazim, against his people, the Mizrahim, who had been forced from their ancestral homes in the hundreds of thousands across the Middle East and North Africa following Israel's birth. The two revolutionaries, both intent upon dismantling racial hegemony, "exchanged notes." A year later, inspired by Davis's recounting of Huey Newton and Bobby Seal's great enterprise, Marciano, along with several friends also from Mursara, annexed the moniker of militant American Civil Rights and organized the Black Panthers of Israel.

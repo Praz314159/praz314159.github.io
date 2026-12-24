@@ -7,11 +7,11 @@ section: published
 publication: "The Believer"
 original_url: "https://www.thebeliever.net/logger/an-interview-with-jonathan-haidt/"
 description: "On smartphones, adolescent mental health, polarization, and moral psychology."
-thumbnail: "/assets/writing/interview-jonathan-haidt/haidt-portrait.png"
+thumbnail: "/assets/writing/interview-jonathan-haidt/haidt-portrait-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/haidt-portrait.png" class="portrait" alt="Line-art portrait of Jonathan Haidt" />
+<img src="media/haidt-portrait.webp" class="portrait" alt="Line-art portrait of Jonathan Haidt" />
 </figure>
 
 *For the compassionate mind, attentive to the hard-fought and precious veneer of civilization tragically peeling away, a certain despair asserts itself. American democracy seemed immune to the Second Law of Thermodynamics, protected by the enlightened safeguards built into its structure by architects whose genius was meant to transcend history. At the moment, however, entropy is threatening victory. The abrupt S-76B death of Kobe Wan Kenobi was, in retrospect, portentous of a year so densely populated with outlier events that one wonders whether even a single day of sweet tranquility will bless us before its close: a circus impeachment of vacuous performance; a globally ruinous pandemic whose immediate death-dealing may prove inconsequential next to its downstream consequences; unabating nationwide riots that have turned the culture war dangerously hot; and all against the backdrop of a presidential election between candidates that, when taken as a pair, signify a republic weakened by complacency, corruption, spiritual neglect, ideological possession, and the unforeseen externalities of technological revolution.*
@@ -37,10 +37,10 @@ The [first review](https://docs.google.com/document/d/1diMvsMeRphUH7E6D1d_J7R6Wb
 Furthermore, these trends are not just based on self-reporting; for girls they show up in hospital admissions data for self-harm, and for both sexes they show up in a sudden rise in completed suicides. We see similar trends, especially for girls, in Canada and the UK.
 
 <figure class="unnumbered">
-<img src="media/depressive-episodes_age-1.png" alt="Figure 1: SEQ Figure Major Depressive Episode in the last twelve months, by age group, 2005–2017" />
+<img src="media/depressive-episodes_age-1.webp" alt="Figure 1: SEQ Figure Major Depressive Episode in the last twelve months, by age group, 2005–2017" />
 <figcaption>Figure 1: SEQ Figure Major Depressive Episode in the last twelve months, by age group, 2005–2017</figcaption>
 </figure> <figure class="unnumbered">
-<img src="media/depressive-episodes_age-sex.png" alt="Figure 2: Major Depressive Episode in the last twelve months, by age group and sex, 2005–2017" />
+<img src="media/depressive-episodes_age-sex.webp" alt="Figure 2: Major Depressive Episode in the last twelve months, by age group and sex, 2005–2017" />
 <figcaption>Figure 2: Major Depressive Episode in the last twelve months, by age group and sex, 2005–2017</figcaption>
 </figure>
 
@@ -51,10 +51,10 @@ This is real. This is big. I've now spoken about the book at dozens of schools--
 <span class="speaker">JH:</span> Here are two graphs [from a study of hospital admissions](https://jamanetwork.com/journals/jama/fullarticle/2664031) for non-fatal self-injury---suicidal and non-suicidal---that will make everything clear. There are three things I want you to notice. First, you can see that the trend for boys is flat. Self-harm is not going up for boys. That's true in the UK and Canada as well. Second, moving to the graph about girls, you can see that a big and sustained rise begins around 2010. The final and most crucial observation comes when you separate by age. Historically, older teen girls have self-harmed the most. From that already high level of hospital admissions for non-fatal self-harm, they then increase a lot, going up 62% from 2009 to 2015. But look at the bottom line---ages 10 to 14. Young teenage girls didn't use to cut themselves; But now, after an increase of 189%, they harm themselves as often as women in their early twenties. Lastly, notice the orange line, which represents women who were late-Millennials at the time these data were collected. They don't see a pronounced increase. There's something big happening to Gen Z, especially Gen Z females, and it seems to hit them hard beginning in middle school.
 
 <figure class="unnumbered">
-<img src="media/hospital_girls-1.png" alt="Figure 3: Girls’ hospital admissions for non-fatal self-harm, 2001–2015, separated by age group" />
+<img src="media/hospital_girls-1.webp" alt="Figure 3: Girls’ hospital admissions for non-fatal self-harm, 2001–2015, separated by age group" />
 <figcaption>Figure 3: Girls’ hospital admissions for non-fatal self-harm, 2001–2015, separated by age group</figcaption>
 </figure> <figure class="unnumbered">
-<img src="media/hospital_boys-1.png" alt="Figure 4: Boys’ hospital admissions for non-fatal self-harm, 2001–2015, separated by age group" />
+<img src="media/hospital_boys-1.webp" alt="Figure 4: Boys’ hospital admissions for non-fatal self-harm, 2001–2015, separated by age group" />
 <figcaption>Figure 4: Boys’ hospital admissions for non-fatal self-harm, 2001–2015, separated by age group</figcaption>
 </figure>
 
@@ -75,7 +75,7 @@ I believe that the sex difference is due primarily to the fact that Gen Z is the
 <span class="speaker">JH:</span> Yes, that's a really important point, and something I only learned from conducting those literature reviews and engaging with critics. "Screen time" is not the problem; social media is. Now, let's link this back to the COVID-19 Crisis. This graph from the Economist, complementing the findings you just outlined, will do it for us. It shows the degree to which people regret their time on particular apps---"Do you wish you had spent less time on this?" What you see is that it's the apps where people rate each other that people wish they spent less time using. These apps are addictive, but they don't make you happy. Whereas, looking at the bottom rows of the graph, you can see that direct private communication is much better, especially when it's synchronous---where you're reacting to each other's voice, moment-by-moment. Few people think "Oh, I spend too much time talking with my friends by phone or Facetime."
 
 <figure class="unnumbered">
-<img src="media/unhappy-hours-1.png" alt="Figure 5: Time-use regret broken down by application." />
+<img src="media/unhappy-hours-1.webp" alt="Figure 5: Time-use regret broken down by application." />
 <figcaption>Figure 5: Time-use regret broken down by application.</figcaption>
 </figure>
 

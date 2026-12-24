@@ -7,11 +7,11 @@ section: published
 publication: "The Believer"
 original_url: "https://www.thebeliever.net/logger/an-interview-with-poet-ishion-hutchinson/"
 description: "On House of Lords and Commons, Caribbean poetics, and language."
-thumbnail: "/assets/writing/interview-ishion-hutchinson/hutchinson-portrait.png"
+thumbnail: "/assets/writing/interview-ishion-hutchinson/hutchinson-portrait-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/hutchinson-portrait.png" class="portrait" alt="Line-art portrait of Ishion Hutchinson" />
+<img src="media/hutchinson-portrait.webp" class="portrait" alt="Line-art portrait of Ishion Hutchinson" />
 </figure>
 
 *Last Bastille Day, at the Bastille, Ishion Hutchinson and I met in the back of the Cafe des Phares. What better place, I thought, for someone devoted to storming a prison of a different sort: in his words, the "metaphysical prison"of colonial reality. Our discussion centered on "The Orator", a poem of his in which the narrator attends a fancy New York lecture about Jamaica, his home. Masked by anonymity, the Orator is free to speak truth. He is also, however, hostage to the presumption of power implied by the lectern he stands behind. So, the Orator lays claim to a dual identity: representative of truth and propagator of dominance---just like, as Hutchinson reminded me, Caliban, who speaks both the language of the island and of his captors. "We are all Calibans in the Caribbean," he said.*

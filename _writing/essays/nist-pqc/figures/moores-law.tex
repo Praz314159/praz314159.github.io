@@ -3,7 +3,7 @@
 \usepackage{libertinus}
 \usepackage{amsmath}
 \usepackage{libertinust1math}
-\usetikzlibrary{calc,arrows.meta,patterns.meta}
+\usetikzlibrary{calc,arrows.meta}
 
 % ---------------------------------------------------------------
 % Polynomial vs. exponential hardness under Moore's Law:
@@ -25,7 +25,6 @@
   note/.style={font=\scriptsize\itshape, text=ink!62},
   tag/.style={draw=thc!45, line width=0.45pt, fill=white, rounded corners=2.5pt,
               inner xsep=4pt, inner ysep=2.2pt, text height=1.6ex, text depth=0.4ex},
-  hatch/.style={pattern={Lines[angle=45, distance=2.8pt, line width=0.3pt]}, pattern color=qv!20},
 }
 \newcommand{\dmd}[2]{\fill[#1] ($(#2)+(0,2.6)$)--($(#2)+(1.8,0)$)--($(#2)+(0,-2.6)$)--($(#2)+(-1.8,0)$)--cycle;}
 
@@ -44,7 +43,12 @@
 % Today's compute frontier: v = 22 -> y = 56.6
 % Future Moore's Law frontier: v = 54 -> y = 92.5
 \fill[qv!5] (\ox,\oy) rectangle (352,92.5);
-\fill[hatch] (\ox,\oy) rectangle (352,56.6);
+\begin{scope}
+  \clip (\ox,\oy) rectangle (352,56.6);
+  \foreach \hx in {20,24,...,356} {
+    \draw[qv!20, line width=0.3pt] (\hx,\oy) -- (\hx+26,58);
+  }
+\end{scope}
 
 % Today's frontier line (labeled cleanly on the LEFT, where both curves hug the x-axis)
 \draw[qv!70, line width=0.55pt] (\ox,56.6) -- (352,56.6);

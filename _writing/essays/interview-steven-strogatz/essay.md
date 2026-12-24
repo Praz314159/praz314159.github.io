@@ -7,11 +7,11 @@ section: published
 publication: "The Believer"
 original_url: "https://www.thebeliever.net/logger/an-interview-with-steven-strogatz/"
 description: "On the celestial origins of calculus, mathematical beauty, and Laplace’s demon."
-thumbnail: "/assets/writing/interview-steven-strogatz/strogatz-portrait.png"
+thumbnail: "/assets/writing/interview-steven-strogatz/strogatz-portrait-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/strogatz-portrait.png" class="portrait" alt="Line-art portrait of Steven Strogatz" />
+<img src="media/strogatz-portrait.webp" class="portrait" alt="Line-art portrait of Steven Strogatz" />
 </figure>
 
 *The translator of mathematics is a rare breed. He requires not only a mastery of the informationally dense symbolic formulations in question, but also the ability to artfully press those formulations into the very linguistic paradigm deemed inadequate to express their meaning. Above all, though, he must be able to inspire the curiosity and wonder that motivates the rather uncomfortable cognitive contortions that accompany concepts like probability, higher dimensions, how change changes, and so on, that the primate brain did not evolve to think about.*

@@ -5,11 +5,11 @@ date: 2018-06-15
 published: true
 section: essays
 description: "Three hundred miles on foot from Dutchess County to Hanover, New Hampshire—on trail names, Thoreau, resistance, and walking between birdsongs."
-thumbnail: "/assets/writing/appalachian-trail/appalachian-vignette.png"
+thumbnail: "/assets/writing/appalachian-trail/appalachian-vignette-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/appalachian-vignette.png" class="vignette" alt="Line-art illustration of a backpack and trekking poles beside a blazed birch tree along the Appalachian Trail" />
+<img src="media/appalachian-vignette.webp" class="vignette" alt="Line-art illustration of a backpack and trekking poles beside a blazed birch tree along the Appalachian Trail" />
 </figure>
 
 ## I. The Challenge

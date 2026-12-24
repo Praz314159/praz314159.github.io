@@ -7,11 +7,11 @@ section: published
 publication: "The Believer"
 original_url: "https://www.thebeliever.net/logger/an-interview-with-michael-pollan/"
 description: "On psychedelics, ego dissolution, and the science of mystical experience."
-thumbnail: "/assets/writing/interview-michael-pollan/pollan-portrait.png"
+thumbnail: "/assets/writing/interview-michael-pollan/pollan-portrait-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/pollan-portrait.png" class="portrait" alt="Line-art portrait of Michael Pollan" />
+<img src="media/pollan-portrait.webp" class="portrait" alt="Line-art portrait of Michael Pollan" />
 </figure>
 
 > "We want to get out of ourselves as much as we're obsessed with ourselves."

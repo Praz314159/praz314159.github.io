@@ -7,11 +7,11 @@ section: published
 publication: "The New York Times"
 original_url: "https://www.nytimes.com/2019/06/18/opinion/david-chalmers-virtual-reality.html"
 description: "On artificial general intelligence, consciousness, gradual uploading, and why virtual worlds are genuinely real."
-thumbnail: "/assets/writing/interview-david-chalmers/chalmers-portrait.png"
+thumbnail: "/assets/writing/interview-david-chalmers/chalmers-portrait-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/chalmers-portrait.png" class="portrait" alt="Line-art portrait of David Chalmers" />
+<img src="media/chalmers-portrait.webp" class="portrait" alt="Line-art portrait of David Chalmers" />
 </figure>
 
 *Over the past two decades, David Chalmers has emerged as perhaps our preeminent thinker on consciousness. He began his academic career in mathematics, but slowly migrated towards cognitive psychology and philosophy of mind. Eventually, following graduate studies in mathematics at Oxford as a Rhodes Scholar, he landed at Indiana University under the guidance of Douglas Hofstadter, whose Pulitzer Prize–winning magnum opus,* Gödel, Escher, Bach: An Eternal Golden Braid*, had made the groundbreaking case that self-reference need not emerge only in biological systems. Chalmers' dissertation,* Toward a Theory of Consciousness*, grew into his first book,* The Conscious Mind*, an inspiration for and participant in the revival of the philosophical conversation on consciousness in the late 1990s and early 2000s. In 1995 he submitted his most famous philosophical contribution by coining the "Hard Problem of Consciousness"—the problem of explaining the inner movie playing in every human mind known as "subjectivity," which, in Chalmers' words, will "persist even when the performance of all the relevant [cognitive] functions is explained."*

@@ -21,7 +21,7 @@ writing_index: true
         <a class="essay-row-link" href="{{ post.url | relative_url }}">
           {% if post.thumbnail %}
           <span class="essay-thumb">
-            <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy" decoding="async">
+            <img src="{{ post.thumbnail | relative_url }}" alt=""{% if forloop.index <= 3 %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
           </span>
           {% endif %}
           <span class="essay-body">

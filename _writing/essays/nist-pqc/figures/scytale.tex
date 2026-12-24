@@ -1,7 +1,7 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{libertinus}
-\usetikzlibrary{calc,arrows.meta,patterns.meta}
+\usetikzlibrary{calc,arrows.meta}
 
 % ---------------------------------------------------------------
 % The Spartan scytale: a parchment ribbon wound around a baton of
@@ -25,7 +25,6 @@
   note/.style={font=\scriptsize\itshape, text=ink!62, align=center},
   let/.style={font=\footnotesize\scshape, text=ink},
   letKey/.style={font=\footnotesize\scshape, text=thc!90!black},
-  hatch/.style={pattern={Lines[angle=45, distance=2.6pt, line width=0.3pt]}, pattern color=thc!25},
   dim/.style={draw=ink!55, line width=0.45pt, {Stealth[length=3pt,width=2.3pt]}-{Stealth[length=3pt,width=2.3pt]}},
   lance/.pic={
     \draw[line width=0.65pt] (0,1.9) -- (0,18.5);
@@ -68,7 +67,12 @@
 
 % Left end-cap (hatched wood cross-section)
 \fill[white] (86,\cy) ellipse[x radius=\rx, y radius=\ry];
-\fill[hatch] (86,\cy) ellipse[x radius=\rx, y radius=\ry];
+\begin{scope}
+  \clip (86,\cy) ellipse[x radius=\rx, y radius=\ry];
+  \foreach \hy in {-34,-30,...,24} {
+    \draw[thc!25, line width=0.3pt] (76,\cy+\hy) -- (98,\cy+\hy+22);
+  }
+\end{scope}
 \draw[thc!75, line width=0.65pt] (86,\cy) ellipse[x radius=\rx, y radius=\ry];
 
 % Diameter / key dimension indicator on the left

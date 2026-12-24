@@ -8,8 +8,8 @@
 % ---------------------------------------------------------------
 % The Discrete Logarithm & cyclic group ("ouroboros"):
 % Repeatedly multiplying by a generator x modulo a prime p steps
-% around a finite closed wheel of length p in pseudorandom order,
-% swallowing its own tail at x^p = 1. Forward exponentiation x^k is
+% around a finite closed wheel of length p - 1 in pseudorandom order,
+% swallowing its own tail at x^{p-1} = 1. Forward exponentiation x^k is
 % fast; inverting y to recover tick k scales with the circumference.
 % House visual system: Libertinus, Cinzel Decorative, indigo, ink, qv.
 % Coordinates in pt.
@@ -60,7 +60,7 @@
 \draw[thc!80, line width=0.95pt, -{Stealth[length=4pt,width=3pt]}]
   ($(O)+(86:63)$) arc[start angle=86, end angle=-131, radius=63];
 
-% ---- Ouroboros wrap-around arrow from x^{p-1} (112.5 deg) back to x^0 = 1 (90 deg) ----
+% ---- Ouroboros wrap-around arrow from x^{p-2} (112.5 deg) back to x^0 = 1 (90 deg) ----
 \draw[ink!60, line width=0.6pt, -{Stealth[length=3.4pt,width=2.6pt]}]
   ($(O)+(111:82)$) arc[start angle=111, end angle=94, radius=82];
 \node[note, anchor=south east] at ($(O)+(114:89)$) {cycle closes};
@@ -82,18 +82,18 @@
 
 % ---- Labels around the wheel ----
 \node[font=\footnotesize, text=thc!90!black, anchor=south] at ($(O)+(90:\R+8)$)
-  {$x^0 = 1$\,{\scriptsize\color{ink!55}$(= x^p)$}};
+  {$x^0 = 1$\,{\scriptsize\color{ink!55}$(= x^{p-1})$}};
 \node[anchor=south west] at ($(O)+(67.5:\R+6)$) {$x^1$};
 \node[anchor=west]       at ($(O)+(45:\R+7)$)   {$x^2$};
 \node[anchor=west]       at ($(O)+(22.5:\R+7)$) {$x^3$};
 \node[font=\footnotesize, text=ink!50, anchor=west] at ($(O)+(-22.5:\R+8)$) {$\vdots$};
 \node[anchor=north east] at ($(Y)+(-4,-6)$) {\color{qv}$x^k = y$};
 \node[font=\footnotesize, text=ink!50, anchor=east] at ($(O)+(165:\R+8)$) {$\vdots$};
-\node[anchor=south east] at ($(O)+(112.5:\R+6)$) {$x^{p-1}$};
+\node[anchor=south east] at ($(O)+(112.5:\R+6)$) {$x^{p-2}$};
 
 % ---- Center caption inside the wheel ----
 \node[sect] at ($(O)+(0,10)$) {Cyclic Group};
-\node[note] at ($(O)+(0,-5)$) {$p$ residues in\\pseudorandom order};
+\node[note] at ($(O)+(0,-5)$) {$p - 1$ residues in\\pseudorandom order};
 \node[font=\scriptsize, text=thc!75, anchor=north] at ($(O)+(0,-21)$) {$\times x \pmod p$};
 
 % ---- Right callout: Forward (easy) — leader joins the forward arc midway between spokes ----
@@ -105,7 +105,7 @@
 \draw[qv!60, line width=0.45pt, dash pattern=on 1.8pt off 1.5pt]
   ($(Y)+(-7,0)$) -- (105,61.7);
 \node[qtag, anchor=east] at (105,61.7) {\color{qv}inverse: $x, y \mapsto k$};
-\node[note, anchor=north east, align=right] at (104,49) {hard --- prod in the dark\\for tick $k$ among $p$ stops};
+\node[note, anchor=north east, align=right] at (104,49) {hard --- prod in the dark\\for tick $k$ among $p - 1$ stops};
 
 % Bottom scale note
 \node[note] at (200,14) {each additional bit in $p$ doubles the circumference of the wheel};

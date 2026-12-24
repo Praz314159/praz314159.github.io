@@ -7,7 +7,11 @@
 {% if page.original_url %}
   <link rel="canonical" href="{{ page.original_url }}">
 {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/writing/math.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/writing/fonts/LibertinusSerif-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/writing/fonts/CinzelDecorative-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% if content contains '<math' %}
+  <link rel="stylesheet" href="{{ '/assets/writing/math.css?v=2' | relative_url }}">
+{% endif %}
   <link rel="stylesheet" href="{{ '/assets/writing/essay.css?v=3' | relative_url }}">
 </head>
 <body>

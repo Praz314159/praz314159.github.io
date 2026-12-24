@@ -7,11 +7,11 @@ section: published
 publication: "The Believer"
 original_url: "https://www.thebeliever.net/logger/2016-10-20-everybody-comes-from-somewhere/"
 description: "On Hebrew literature, memory, and writing alongside the birth of Israel."
-thumbnail: "/assets/writing/interview-amos-oz/oz-portrait.png"
+thumbnail: "/assets/writing/interview-amos-oz/oz-portrait-thumb.webp"
 ---
 
 <figure class="unnumbered">
-<img src="media/oz-portrait.png" class="portrait" alt="Line-art portrait of Amos Oz" />
+<img src="media/oz-portrait.webp" class="portrait" alt="Line-art portrait of Amos Oz" />
 </figure>
 
 *This past summer, I bought a plane ticket to Israel with no intention other than to record my observations of a country that seemed so defined by conflict. I spent my first month trying my hand at in-the-trenches war reporting, scurrying back and forth between the West Bank and my apartment in Jerusalem. But, the romantic veneer of the protracted, hyperbolized Israeli-Palestinian melodrama quickly revealed itself as just that---a romantic veneer, characterized much more by tragically mundane, day-to-day background noise than by ducking into bunkers and dodging bullets. My focus shifted to the effect of such background noise on the collective Israeli psyche. Consequently, I turned to Israeli literature, which came into being along side Israel and grew up under the exact same circumstances. Who better to speak with about such a thing---the simultaneous emergence of a nation and a literature---than Amos Oz, the progenitor of modern Hebrew storytelling, still presiding ever so vigilantly over his domain?*

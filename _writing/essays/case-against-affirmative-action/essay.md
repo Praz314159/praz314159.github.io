@@ -5,7 +5,7 @@ date: 2019-02-01
 published: true
 section: essays
 description: "An ethical and empirical examination of racial preferences in university admissions, the mismatch hypothesis, and California’s Proposition 209."
-thumbnail: "/assets/writing/case-against-affirmative-action/affirmative-action-vignette.png"
+thumbnail: "/assets/writing/case-against-affirmative-action/affirmative-action-vignette-thumb.webp"
 ---
 
 ::: {.authors-note}
@@ -13,7 +13,7 @@ thumbnail: "/assets/writing/case-against-affirmative-action/affirmative-action-v
 :::
 
 <figure class="unnumbered">
-<img src="media/affirmative-action-vignette.png" class="vignette" alt="Line-art illustration of an open wrought-iron university gate leading to neoclassical campus columns" />
+<img src="media/affirmative-action-vignette.webp" class="vignette" alt="Line-art illustration of an open wrought-iron university gate leading to neoclassical campus columns" />
 </figure>
 
 In my first semester as a junior, after two years limping through the drudgery of core computer science and mathematics courses, I finally arrived at the more specialized upper-level classes on topics such as optimization algorithms, Turing machines, and cryptography that I had been looking forward to for so long. Strangely, though, what captivated me about the experience of transition from a nascent undergraduate career in the sciences to a more mature one was not the exciting daily discovery of mind-bending problems and elegant theorems. Rather, it was the sudden absence of the Black and Hispanic students that I had seen in my first year and, although to a lesser extent, in my second year as well. These students had taken the same introductory courses as I had, fulfilled the prerequisites for the same classes as I had, and seemed to have been just as studious as I had. So, where did they go? Why did they go? And, most importantly, was this phenomenon confined only to my university? These questions held my mind hostage for some time. Surprisingly, in the course of my initial, crude investigation, all roads seemed to converge upon the same answer: affirmative action. "Is it possible," I thought, "that I am in possession of a truth about such a serious topic that all my peers and professors are not?" To reassure myself that I was not wandering myopically into a false reading of reality, I began a months-long process of interviewing affirmative action researchers, reading their papers, verifying the rigor of their statistical models for myself, and so on. More importantly, though, for the first time, I forced myself to consider affirmative action with fresh ethical eyes, rather than those that had been foist upon me by conventional wisdom. At nearly every step of the way, contra my intention, the evidence mounted that affirmative action was not what it was pretending to be. Then, finally, I was free to look up again and return my attention to the world around me. What I saw was context.

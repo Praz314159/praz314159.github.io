@@ -2,7 +2,7 @@
 layout: home
 # ---- Header & links (leave a field blank to hide it) ----
 role: Head of Research / Strobe Labs
-photo: /assets/img/pabu/pabu-static.png
+photo: /assets/img/pabu/pabu-static.webp
 photo_animated: pabu
 email: praz.ramakrishna@gmail.com
 scholar:

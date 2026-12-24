@@ -210,16 +210,16 @@ def build():
     if fm.get("photo_animated") == "pabu":
         portrait_html = """<div class="hero-portrait">
     <div class="pabu-stage" role="button" tabindex="0" aria-label="Illustrated portrait of Pabu the fire ferret — click to say hi" title="Say hi to Pabu">
-      <img class="pabu-layer pabu-tail" src="/assets/img/pabu/pabu-tail.png" alt="" decoding="async">
-      <img class="pabu-layer pabu-back-collar" src="/assets/img/pabu/pabu-back-collar.png" alt="" decoding="async">
+      <img class="pabu-layer pabu-tail" src="/assets/img/pabu/pabu-tail.webp" alt="" width="660" height="720" fetchpriority="high" decoding="async">
+      <img class="pabu-layer pabu-back-collar" src="/assets/img/pabu/pabu-back-collar.webp" alt="" width="660" height="720" fetchpriority="high" decoding="async">
       <div class="pabu-head-group">
-        <img class="pabu-layer pabu-ear-l" src="/assets/img/pabu/pabu-ear-l.png" alt="" decoding="async">
-        <img class="pabu-layer pabu-ear-r" src="/assets/img/pabu/pabu-ear-r.png" alt="" decoding="async">
-        <img class="pabu-layer pabu-head-neck" src="/assets/img/pabu/pabu-head-neck.png" alt="" decoding="async">
-        <img class="pabu-layer pabu-blink-half" src="/assets/img/pabu/pabu-blink-half.png" alt="" style="opacity:0" decoding="async">
-        <img class="pabu-layer pabu-blink-closed" src="/assets/img/pabu/pabu-blink-closed.png" alt="" style="opacity:0" decoding="async">
+        <img class="pabu-layer pabu-ear-l" src="/assets/img/pabu/pabu-ear-l.webp" alt="" width="660" height="720" fetchpriority="high" decoding="async">
+        <img class="pabu-layer pabu-ear-r" src="/assets/img/pabu/pabu-ear-r.webp" alt="" width="660" height="720" fetchpriority="high" decoding="async">
+        <img class="pabu-layer pabu-head-neck" src="/assets/img/pabu/pabu-head-neck.webp" alt="" width="660" height="720" fetchpriority="high" decoding="async">
+        <img class="pabu-layer pabu-blink-half" src="/assets/img/pabu/pabu-blink-half.webp" alt="" width="660" height="720" style="opacity:0" fetchpriority="low" decoding="async">
+        <img class="pabu-layer pabu-blink-closed" src="/assets/img/pabu/pabu-blink-closed.webp" alt="" width="660" height="720" style="opacity:0" fetchpriority="low" decoding="async">
       </div>
-      <img class="pabu-front-body" src="/assets/img/pabu/pabu-front-body.png" alt="Editorial ink illustration of Pabu the fire ferret" width="660" height="720" decoding="async">
+      <img class="pabu-front-body" src="/assets/img/pabu/pabu-front-body.webp" alt="Editorial ink illustration of Pabu the fire ferret" width="660" height="720" fetchpriority="high" decoding="async">
     </div>
     <script defer src="/assets/js/pabu.js"></script>
   </div>"""
